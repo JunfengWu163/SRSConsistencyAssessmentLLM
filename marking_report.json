@@ -1,0 +1,360 @@
+{
+  "component_B_result_precision": {
+    "confirmed": 0,
+    "low_confidence": 6,
+    "not_confirmed": 2,
+    "total_flagged": 8,
+    "weighted_score": 0.375,
+    "per_pair": [
+      {
+        "pair": {
+          "id_a": "F-04",
+          "id_b": "N/A-2.3",
+          "quote_a": "The system shall automatically change the progress status of all evaluations from Pending to Open after a configurable number of weeks before the end of a Student's co\u00adop.",
+          "quote_b": "Three weeks from the end of the term, all evaluations will be changed from Pending to Open.",
+          "type": "Terminology drift",
+          "explanation": "F-04 describes the trigger as \"a configurable number of weeks,\" while Section 2.3 states a fixed, hard-coded value of \"three weeks,\" leaving it ambiguous whether the timing is meant to be configurable or fixed."
+        },
+        "for_argument": "Both quotes appear verbatim in the source: F-04 in Section 3.1.1 reads \"The system shall automatically change the progress status of all evaluations from Pending to Open after a configurable number of weeks before the end of a Student's co\u00adop,\" while Section 2.3 states \"Three weeks from the end of the term, all evaluations will be changed from Pending to Open.\" These two statements are genuinely inconsistent because they describe the same system behavior\u2014the Pending-to-Open transition\u2014using contradictory characterizations of the timing mechanism: one presents it as a variable, administrator-configurable parameter (\"a configurable number of weeks\"), while the other presents it as a fixed, hard-coded constant (\"Three weeks\"). This is not merely a terminology naming issue but a substantive requirements conflict, since a developer implementing F-04 would build a configuration setting, whereas a developer implementing the Section 2.3 description would hard-code the value three\u2014resulting in materially different system designs. The ambiguity is compounded by the fact that Section 2.3 offers no hedge language (like \"by default\" or \"initially\"), so a reader cannot tell whether \"three weeks\" is meant as an example of the configured value or as the actual specified requirement, making this a legitimate flag for clarification before development.",
+        "against_argument": "This is not a genuine inconsistency so much as a requirements refinement from descriptive workflow text to a formal configurable requirement. Section 2.3 says, \u201cThree weeks from the end of the term, all evaluations will be changed from Pending to Open,\u201d describing the expected status transition in the evaluation lifecycle. F-04 states the same transition more generally: \u201cThe system shall automatically change the progress status of all evaluations from Pending to Open after a configurable number of weeks before the end of a Student\u2019s co-op.\u201d These are aligned if \u201cthree weeks\u201d is understood as the default or current business value, while F-04 adds that the value should be configurable rather than hard-coded. There is no terminology drift in the statuses themselves\u2014both use \u201cPending\u201d and \u201cOpen\u201d for the same transition.",
+        "verdict": "LOW_CONFIDENCE",
+        "reasoning": "Both quotes are verbatim from the document. The substantive question is whether describing a transition as 'configurable' in F-04 while Section 2.3 states a fixed 'three weeks' constitutes a genuine conflict. This is debatable: Section 2.3 is part of the descriptive 'Overall Description' explaining current/default system behavior, while F-04 is a formal system requirement specifying that the trigger point should be a configurable parameter. It's plausible that three weeks is simply the default/example value for the configurable setting, which would make these consistent rather than conflicting. However, it's also plausible to read them as genuinely specifying different implementations (hard-coded vs. configurable). Since the document provides no explicit reconciling language (e.g., 'by default, three weeks'), reasonable readers could disagree on whether this is a real conflict or a benign elaboration. This falls into the classic 'debatable/thematic' inconsistency category rather than a clear-cut factual contradiction."
+      },
+      {
+        "pair": {
+          "id_a": "AD-16",
+          "id_b": "N/A-1.4",
+          "quote_a": "An Administrator shall be able to generate reports.",
+          "quote_b": "Several features that exist in the current system, but need to be drastically improved, are report generation, form generation, and error messages... we intend to greatly improve their usability.",
+          "type": "Scope confusion",
+          "explanation": "The project scope narrative explicitly commits to improving report generation as part of the project, which appears to contradict AD-16 and the entire R-series being marked \"Out of Scope,\" even though this may simply reflect a later re-scoping decision not reconciled with Section 1.4."
+        },
+        "for_argument": "Both quotes are verbatim: Section 1.4 states report generation is a feature \"that need[s] to be drastically improved\" and that the team intends \"to greatly improve their usability,\" while AD-16 explicitly reads \"An Administrator shall be able to generate reports\" and is marked \"Out of Scope.\" This is a genuine scope confusion because Section 1.4 sets a documented project commitment that report generation is within the team's improvement mandate, yet the requirements section directly contradicts this by excluding the very capability (AD-16) and the entire R-series (R-01 through R-14) from scope. The inconsistency is not merely rhetorical: Section 1.4 is a controlling scope statement meant to guide what the SRS commits to delivering, so having a directly related functional requirement (AD-16) simultaneously exist in the document but tagged \"Out of Scope\" creates a real contradiction about whether reporting is a deliverable. The student's explanation correctly notes this may reflect an un-reconciled later re-scoping decision, which is precisely the kind of internal inconsistency this review category is meant to catch\u2014the document was revised (v1.7 \"Update to match changes going into development\") without updating Section 1.4 to reflect the descoping. Therefore this pair is a legitimate, correctly-quoted instance of scope confusion between the narrative commitment and the formal requirement designation.",
+        "against_argument": "This is not a genuine inconsistency as stated, because the cited AD-16 requirement itself is explicitly marked \u201cOut of Scope\u201d: \u201cAD-16 An Administrator shall be able to generate reports.\u201d The R-series likewise repeatedly labels report capabilities \u201cOut of Scope,\u201d e.g., \u201cR-01 The system shall generate reports based on a user-defined selection of submissions and statistics.\u201d Section 1.4 is a high-level aspiration about existing pain points\u2014\u201cSeveral features that exist in the current system, but need to be drastically improved, are report generation\u2026\u201d\u2014but it is immediately framed by contingency language: \u201cTime permitting\u201d and \u201cIf the scope ends up being too much, our primary focus will shift\u2026\u201d. So the detailed requirements tables reasonably clarify that report generation was deferred, rather than contradicting a binding scope commitment.",
+        "verdict": "LOW_CONFIDENCE",
+        "reasoning": "Both quotes are verbatim from the document. However, whether this constitutes a genuine 'conflict' is debatable rather than clear-cut. Section 1.4 explicitly hedges its scope commitments with 'Time permitting' and describes a fallback plan 'If the scope ends up being too much,' which anticipates exactly the kind of descoping reflected in the Out of Scope tags on AD-16 and the R-series. This is a classic aspirational-intent-vs-final-requirements-table pattern common in SRS documents, and the revision history (e.g., v1.7 'Update to match changes going into development') supports that the requirements were later refined/descoped. This is a plausible, even likely, explanation rather than an unreconciled contradiction. At the same time, the advocate's point that Section 1.4 is never formally revised to acknowledge the descoping has some merit, making this a genuinely borderline case rather than a clear misquote or clear inconsistency."
+      },
+      {
+        "pair": {
+          "id_a": "E-01",
+          "id_b": "N-11",
+          "quote_a": "The system shall be able to automatically save non\u00adsubmitted evaluation forms.",
+          "quote_b": "The system shall send an email notification to Students and Employers when an evaluation has been Saved, but not submitted for a period of two weeks.",
+          "type": "Scope confusion",
+          "explanation": "N-11 presumes a distinct \"Saved but not submitted\" state reachable via manual save, which could be read as conflicting with E-01's \"automatic\" saving concept, creating ambiguity about whether saving is automatic, manual, or both."
+        },
+        "for_argument": "Both quotes are verbatim from the source: E-01 appears in Section 3.1.2 Evaluations, and N-11 appears in Section 3.1.5 Email Notifications. This is a genuine scope confusion inconsistency because E-01 establishes that saving non-submitted forms is an **automatic** system behavior (\"automatically save\"), yet N-11 presumes evaluations reach a \"Saved\" state that persists for \"a period of two weeks\" without submission, implying a user-initiated save action distinct from automatic background saving. This is reinforced by Section 2.3, which describes the Saved state explicitly as something reached \"If the user saved the evaluation\" \u2014 a manual action \u2014 creating direct tension with E-01's automatic-save framing. The ambiguity matters functionally: if saving is automatic per E-01, it's unclear how an evaluation could remain \"Saved, but not submitted\" for two weeks as a meaningfully trackable state warranting a notification trigger (N-11), since automatic saving would presumably occur continuously regardless of user submission intent. This unresolved contradiction between \"automatic\" and \"user-saved\" mechanisms for reaching the same state constitutes a legitimate scope confusion between two requirements describing overlapping but inconsistently defined behavior.",
+        "against_argument": "This is not a genuine inconsistency. E-01 only says, \u201cThe system shall be able to automatically save non-submitted evaluation forms,\u201d which does not exclude manual saving or define \u201cSaved\u201d as only automatic. N-11 says, \u201cThe system shall send an email notification to Students and Employers when an evaluation has been Saved, but not submitted for a period of two weeks,\u201d and is about reminder notification behavior after an evaluation remains unsubmitted. The source also explicitly supports a Saved state independent of how saving occurs: Section 2.3 says, \u201cIf the user saved the evaluation, it is changed to the Saved state,\u201d and that users \u201ccan continue saving the evaluation until they are finished.\u201d So the two requirements are thematically related but not conflicting: one concerns autosave capability, while the other concerns notifications for evaluations in the Saved/In Progress state.",
+        "verdict": "NOT_CONFIRMED",
+        "reasoning": "Both quotes are verbatim, but the 'conflict' is not a real inconsistency. E-01 states the system can automatically save non-submitted forms; this does not preclude the existence of a 'Saved' state or manual saving as well. Section 2.3 explicitly describes the Saved state as reachable when 'the user saved the evaluation,' and nothing in E-01 forecloses this manual mechanism or claims automatic saving is the only path to a Saved/persisted state. N-11's premise that an evaluation can sit in Saved-but-not-submitted status for two weeks is fully compatible with both automatic and manual saving. There is no functional contradiction\u2014just two requirements addressing different aspects (autosave capability vs. reminder notifications) that can coexist. This is at most a thematic overlap, not a genuine scope conflict."
+      },
+      {
+        "pair": {
+          "id_a": "AD-19",
+          "id_b": "N/A-4.1.9",
+          "quote_a": "An Administrator shall be able to add/remove Academic Department (Evaluator) users from the system.",
+          "quote_b": "Delete Academic Department User",
+          "type": "Terminology drift",
+          "explanation": "The requirement AD-19 uses \"remove\" while the corresponding use case is titled \"Delete,\" and elsewhere the use case body (4.1.9) also says \"removed,\" leaving unclear whether \"remove\" and \"delete\" denote the same operation."
+        },
+        "for_argument": "Both quotes are verbatim from the source: AD-19 in Section 3.2.1 reads \"An Administrator shall be able to add/remove Academic Department (Evaluator) users from the system,\" and Section 4.1.9 is titled \"Delete Academic Department User.\" This is a genuine terminology drift inconsistency because the requirement layer standardizes on \"remove\" as the operational verb, yet the use-case layer inexplicably substitutes \"Delete\" in its title while reverting back to \"removed\" in its own body text (e.g., \"Administrator successfully deletes an Academic Department User\" in Post-conditions, versus \"The Administrator clicks the 'Remove' button\" in the Normal Flow). This creates ambiguity about whether \"Delete\" and \"Remove\" are intended as synonyms for the same system action or represent distinct operations (e.g., soft-delete/deactivation vs. permanent removal), which is precisely the kind of unclear terminology mapping that undermines traceability between requirements and use cases. Notably, the same drift appears in the Table of Contents itself, where 4.1.9 is listed as \"Delete Academic Department User\" despite the corresponding requirement never using \"delete,\" confirming this is a document-wide naming inconsistency rather than an isolated typo. Given that requirements documents are meant to establish a controlled vocabulary, this verb inconsistency between \"add/remove\" (AD-19) and \"Delete\" (4.1.9 title) is a legitimate flag under terminology drift.",
+        "against_argument": "This is not a genuine inconsistency; it is a minor naming variation with no evidence of different semantics. AD-19 says, \u201cAn Administrator shall be able to add/remove Academic Department (Evaluator) users from the system,\u201d and use case 4.1.9 is titled \u201cDelete Academic Department User,\u201d but its description explicitly defines that as \u201cremove an Academic Department User from the system.\u201d The normal flow also says the administrator \u201clocates user to be removed from the system\u201d and clicks the \u201cRemove\u201d button, confirming that \u201cdelete\u201d in the title is just a paraphrase of \u201cremove.\u201d There is no competing behavior or requirement distinction here\u2014only inconsistent wording in a heading.",
+        "verdict": "LOW_CONFIDENCE",
+        "reasoning": "Both quotes are verbatim: AD-19 uses 'add/remove' and the use case title is 'Delete Academic Department User.' However, the use case's own description and trigger explicitly state 'remove an Academic Department User from the system,' and the normal flow references a 'Remove' button. This strongly suggests 'Delete' in the title is merely a synonym/heading choice rather than a substantive conflict in system behavior or meaning. This is a debatable, thematic terminology quibble rather than a clear factual inconsistency\u2014exactly the kind of borderline case that falls into LOW_CONFIDENCE rather than a confirmed real conflict."
+      },
+      {
+        "pair": {
+          "id_a": "AD-08",
+          "id_b": "N/A-4.1.17",
+          "quote_a": "An Administrator shall be able to delete forms that have no submissions associated with them.",
+          "quote_b": "If in step 3 of the normal flow the form to be deleted has an existing employer submission, then... the form cannot be deleted.",
+          "type": "Terminology drift",
+          "explanation": "AD-08 restricts deletion to forms with \"no submissions,\" but the use case exception refers only to \"existing employer submission\" for Employer forms and a separate \"existing student submission\" for Student forms (4.1.21), leaving ambiguous whether \"submissions\" in AD-08 means both types collectively or is tracked/enforced separately per form type."
+        },
+        "for_argument": "Both quotes are verbatim from the source: AD-08 in Section 3.2.1 reads \"An Administrator shall be able to delete forms that have no submissions associated with them,\" and the 4.1.17 exception reads \"If in step 3 of the normal flow the form to be deleted has an existing employer submission... the form cannot be deleted because there is an existing submission for that form.\" This is a genuine terminology drift inconsistency because AD-08 uses the generic, unqualified term \"submissions\" as if it were a single unified concept governing deletion, while the operational use cases (4.1.17 for Employer forms and 4.1.21 for Student forms, which uses the parallel phrase \"existing student submission\") implement the check as two distinct, type-specific submission categories. Nothing in the document clarifies whether an Employer form could theoretically be blocked by a Student submission or vice versa, or whether \"submissions\" in AD-08 is meant as an aggregate term encompassing both categories described separately in the use cases. This ambiguity is a legitimate specification defect: the high-level requirement's vocabulary does not map cleanly onto the more granular, bifurcated terminology used in the corresponding use case exceptions, creating a traceability gap between requirement and implementation-level behavior. Given that forms are typed (Employer vs. Student, per 4.1.15/4.1.19), and the exception logic is written separately for each type, the flagged pair correctly identifies a drift in how \"submissions\" is scoped and defined across the requirement and its supporting use cases.",
+        "against_argument": "This is not a genuine inconsistency. AD-08 states the general rule: \u201cAn Administrator shall be able to delete forms that have no submissions associated with them.\u201d The cited use case 4.1.17 is specifically about deleting an Employer form, so its exception naturally narrows the wording to \u201can existing employer submission\u201d and says the \u201cform cannot be deleted because there is an existing submission for that form.\u201d The parallel Student-form use case 4.1.21 uses the same logic for \u201can existing student submission,\u201d which shows application of the same AD-08 rule by form type, not terminology drift. There is no requirement that \u201csubmissions\u201d be checked collectively across unrelated form types; the text consistently ties deletion blocking to submissions \u201cfor that form.\u201d",
+        "verdict": "NOT_CONFIRMED",
+        "reasoning": "Both quotes are verbatim, but the 'conflict' is not a real inconsistency\u2014it's a debatable interpretive gap at best. AD-08 states a general rule that forms with no submissions can be deleted; the use case 4.1.17 (for Employer forms specifically) and 4.1.21 (for Student forms) simply instantiate this same rule for each form type, using type-specific language because they are describing type-specific use cases. There's no actual contradiction: a form with an existing submission (whether termed 'employer submission' or 'student submission') cannot be deleted, consistent with AD-08's 'no submissions associated with them.' The claimed ambiguity about whether 'submissions' means an aggregate concept is speculative and thematic rather than a demonstrable textual conflict. This falls into NOT_CONFIRMED since the two statements are not actually inconsistent."
+      },
+      {
+        "pair": {
+          "id_a": "U-01",
+          "id_b": "N/A-2.6",
+          "quote_a": "The system shall use the user information captured from existing OCSCE database to provide authorization for employers.",
+          "quote_b": "JobZone may become a potential dependency. Right now employers can log in there without an RIT computer account, and the hope is that the CES can get the authentication token from JobZone to authenticate the user on the Co\u00adop Evaluation System.",
+          "type": "Priority-vs-narrative conflict",
+          "explanation": "U-01 is marked \"High\" priority and asserts the OCSCE database will be used for employer authorization, while the narrative in 2.6 presents JobZone token-based authentication as the actual intended (but unresolved) mechanism, conflicting on which system is authoritative for employer authentication."
+        },
+        "for_argument": "Both quotes are verbatim from the source: U-01 appears exactly as \"The system shall use the user information captured from existing OCSCE database to provide authorization for employers\" in Section 3.1.6, and the JobZone passage appears exactly as quoted in Section 2.6. These are logically inconsistent because they name two different, incompatible systems of record for employer authorization/authentication: U-01 commits with High priority to using the \"existing OCSCE database,\" while 2.6 explicitly frames JobZone token authentication as \"the hope\" for how \"the CES can get the authentication token from JobZone to authenticate the user.\" The document even flags this tension itself, noting \"there may be some re-planning around finding an alternative solution for Employer Authentication\" \u2014 directly acknowledging that the authentication mechanism is unresolved, which contradicts U-01's confident, high-priority assertion that OCSCE data is the authorization source. This is a legitimate priority-vs-narrative conflict: a formally binding \"shall\" requirement with High priority stands in tension with contextual narrative describing an alternative, not-yet-decided approach to the same functional area (employer authentication/authorization). Since both statements cannot simultaneously be the authoritative mechanism without clarification, flagging this inconsistency is justified and correctly sourced.",
+        "against_argument": "This is not a genuine inconsistency; the flagged items refer to different aspects and are being over-read. U-01 says the system will use \u201cuser information captured from existing OCSCE database to provide authorization for employers,\u201d i.e., determining what an employer is allowed to access. Section 2.6 discusses a possible authentication dependency: \u201cthe hope is that the CES can get the authentication token from JobZone to authenticate the user,\u201d and explicitly says this is \u201cstill up in the air\u201d and may require \u201can alternative solution for Employer Authentication.\u201d Authentication and authorization are not the same thing, and the narrative is tentative rather than a firm requirement overriding U-01. At most, this suggests an unresolved design dependency for login, not a priority-vs-narrative conflict about the authoritative source for employer permissions.",
+        "verdict": "LOW_CONFIDENCE",
+        "reasoning": "Both quotes are verbatim from the source. However, whether this constitutes a genuine conflict is debatable rather than clear-cut. U-01 is framed in terms of 'authorization' (using OCSCE data to determine permissions), while the 2.6 passage discusses 'authentication' (verifying identity via JobZone tokens) as a tentative, unresolved dependency ('may become,' 'the hope is,' 'still up in the air'). The document itself treats these as separate concerns and explicitly flags the JobZone approach as uncertain rather than presenting it as a settled contradictory mechanism. A reasonable reader could see this as two different functions (authentication vs. authorization) rather than a true logical conflict over 'which system is authoritative.' This falls into the thematic/debatable category rather than a clear, unambiguous inconsistency."
+      },
+      {
+        "pair": {
+          "id_a": "AD-10",
+          "id_b": "U-03",
+          "quote_a": "An Administrator shall be able to update the status of any groups of evaluations.",
+          "quote_b": "The system shall be able to update the status of submissions when supplied with a new status (manually or automatically).",
+          "type": "Priority-vs-narrative conflict",
+          "explanation": "U-03 (High priority) implies bulk/manual status updates to submissions are a core, mandatory system capability, yet the closely related administrator-facing capability to update \"any groups of evaluations\" (AD-10) is marked only \"Low\" priority, creating tension over whether this functionality is essential or a stretch goal."
+        },
+        "for_argument": "Both quotes are verbatim from the source: AD-10 reads \"An Administrator shall be able to update the status of any groups of evaluations\" (Low priority, Section 3.2.1), and U-03 reads \"The system shall be able to update the status of submissions when supplied with a new status (manually or automatically)\" (High priority, Section 3.1.6). These two requirements describe functionally overlapping capabilities \u2014 both concern the system's ability to change evaluation/submission statuses \u2014 yet they are assigned starkly different priority levels despite AD-10 appearing to be the user-facing manifestation of the exact backend capability U-03 mandates as High priority. Per the document's own conventions in Section 1.3, \"High\" priority requirements are \"key to having a functional system,\" while \"Low\" priority items are merely \"stretch goals\" depending on time remaining; it is inconsistent for the system-level capability enabling batch/group status updates to be deemed essential (High) while the corresponding user-facing feature that would actually invoke this capability for groups of evaluations is deemed a stretch goal (Low). This creates a genuine internal tension: if bulk status-update functionality is truly optional (Low), why does the underlying system requirement enabling it carry High priority, and if the system-level update mechanism is core (High), the administrator's ability to exercise it on groups should logically not be relegated to a stretch goal. This is a legitimate priority-vs-narrative inconsistency because it reveals unclear or contradictory prioritization logic between two directly related requirements rather than a mere",
+        "against_argument": "This is not a genuine inconsistency: the two requirements are not the same capability, and the student\u2019s explanation over-broadens U-03. U-03 says, \u201cThe system shall be able to update the status of submissions when supplied with a new status (manually or automatically),\u201d which is a general system behavior about applying a supplied status to submissions. AD-10 instead says, \u201cAn Administrator shall be able to update the status of any groups of evaluations,\u201d which is a specific administrator-facing bulk/group operation on evaluations. The source document also separates \u201cprogress statuses\u201d for evaluations from \u201cevaluation approval statuses\u201d and submissions, so \u201csubmissions\u201d and \u201cgroups of evaluations\u201d are not necessarily interchangeable. Different priorities can reasonably reflect that the underlying status-update mechanism is high priority while an administrator bulk-update UI for arbitrary groups is lower priority.",
+        "verdict": "LOW_CONFIDENCE",
+        "reasoning": "Both quotes are verbatim from the source document. However, the conflict is thematic/debatable rather than a clear logical inconsistency. U-03 concerns updating status of 'submissions' generally, while AD-10 concerns an Administrator updating status of 'groups of evaluations' specifically. The document distinguishes between submissions, evaluations, progress statuses, and approval statuses in ways that make it plausible these are related but distinct capabilities (a general backend mechanism vs. a specific bulk UI feature for administrators). It's reasonable that a core status-update capability could be High priority while a specific bulk-grouping UI feature for administrators is a lower-priority convenience/stretch goal. This is the kind of priority-assignment tension that could be debated either way rather than a hard verbatim contradiction in the text itself."
+      },
+      {
+        "pair": {
+          "id_a": "F-02",
+          "id_b": "N/A-2.3",
+          "quote_a": "Student evaluations shall have the following evaluation approval statuses: Submitted, Approved, and Rejected.",
+          "quote_b": "If the evaluation is approved, nothing else will happen. If the evaluation is rejected, the evaluation will go back to the Saved state.",
+          "type": "Terminology drift",
+          "explanation": "F-02 lists \"Submitted\" as an approval status alongside \"Approved\" and \"Rejected,\" but the Section 2.3 narrative treats \"Submitted\" as a progress status (distinct from F-01's progress states) that precedes the approval decision, blurring the line between progress status and approval status terminology."
+        },
+        "for_argument": "Both quotes appear verbatim in the source: F-02 states \"Student evaluations shall have the following evaluation approval statuses: Submitted, Approved, and Rejected,\" and Section 2.3 states \"If the evaluation is approved, nothing else will happen. If the evaluation is rejected, the evaluation will go back to the Saved state.\" The inconsistency is genuine terminology drift because F-02 explicitly categorizes \"Submitted\" as one of three co-equal \"evaluation approval statuses,\" implying it functions as a decision-state parallel to Approved/Rejected. However, Section 2.3's narrative logic treats \"Submitted\" purely as a progress-status waypoint reached \"from either the Open state or the Saved state,\" after which an *approval change* (approved or rejected) is applied \u2014 meaning Submitted is a precondition for approval, not an approval outcome itself. This is compounded by F-01, which separately lists \"Submitted\" among *progress* statuses (\"Submitted, Saved, Open, Pending, Manually Completed, and Archived\"), so the same term \"Submitted\" is used inconsistently to denote both a progress state (F-01) and an approval state (F-02), while the Section 2.3 workflow only supports the progress-state interpretation. This dual, conflicting classification of \"Submitted\" across F-01, F-02, and the narrative constitutes a legitimate terminology drift that could confuse implementation of the evaluation state machine.",
+        "against_argument": "This is not a genuine inconsistency; it is more a modeling distinction that the student\u2019s explanation overstates. The source explicitly separates two status dimensions: F-01 says evaluations have \u201cprogress statuses: Submitted, Saved, Open, Pending, Manually Completed, and Archived,\u201d while F-02 says \u201cStudent evaluations shall have the following evaluation approval statuses: Submitted, Approved, and Rejected.\u201d Section 2.3 is describing the lifecycle of the progress status: \u201cThe Submitted state is reached by submitting the form\u2026\u201d and then says approval action can either leave it alone (\u201cIf the evaluation is approved, nothing else will happen\u201d) or return it to Saved if rejected. The reuse of the word \u201cSubmitted\u201d in both dimensions may be slightly confusing, but the text does not require mutually exclusive vocabularies, nor does it say that \u201cSubmitted\u201d cannot be an initial approval status pending review.",
+        "verdict": "LOW_CONFIDENCE",
+        "reasoning": "Both quotes are verbatim from the source. F-02 does list 'Submitted' as one of three 'evaluation approval statuses,' and F-01 separately lists 'Submitted' as a progress status, with Section 2.3 describing 'Submitted' primarily as a progress-state waypoint before an approval decision is made. This dual usage of the term 'Submitted' across F-01/F-02 and the narrative in 2.3 is a real textual oddity, but whether it constitutes a genuine logical 'conflict' versus simply an underspecified/overlapping terminology choice is debatable. The document doesn't explicitly contradict itself in a way that breaks functionality\u2014it's plausible (as the skeptic argues) that 'Submitted' as an approval status simply represents the initial/default approval state pending an approve/reject decision, which is consistent with the progress-state Submitted state. This is a thematic/terminology ambiguity rather than a clear-cut factual or numerical contradiction, making it debatable rather than clearly confirmed or refuted."
+      }
+    ]
+  },
+  "component_D_reproducibility_and_consistency": {
+    "n_live_runs": 5,
+    "stability_majority": 3,
+    "stable_set": [
+      {
+        "id_a": "F-01",
+        "id_b": "F-02",
+        "frequency": 4,
+        "out_of": 5,
+        "quote_a": "Student and Employer evaluations shall have the following progress statuses: Submitted, Saved, Open, Pending, Manually Completed, and Archived. Refer to Section 2.3 for more detail.",
+        "quote_b": "Student evaluations shall have the following evaluation approval statuses: Submitted, Approved, and Rejected.",
+        "type": "Terminology drift"
+      },
+      {
+        "id_a": "PR-01",
+        "id_b": "PR-03",
+        "frequency": 3,
+        "out_of": 5,
+        "quote_a": "The system shall respond to requests within 3 seconds.",
+        "quote_b": "The system shall load all web pages in less than 30 seconds, with the exception of reports.",
+        "type": "Direct contradiction"
+      },
+      {
+        "id_a": "U-01",
+        "id_b": "SE-01",
+        "frequency": 3,
+        "out_of": 5,
+        "quote_a": "The system shall use the user information captured from existing OCSCE database to provide authorization for employers.",
+        "quote_b": "The system shall require users to authenticate against Shibboleth with their RIT user IDs in order to access the system.",
+        "type": "Direct contradiction"
+      },
+      {
+        "id_a": "U-04",
+        "id_b": "SE-01",
+        "frequency": 3,
+        "out_of": 5,
+        "quote_a": "The system shall use Shibboleth to authorize students, faculty, and OCSCE staff.",
+        "quote_b": "The system shall require users to authenticate against Shibboleth with their RIT user IDs in order to access the system.",
+        "type": "Terminology drift"
+      }
+    ],
+    "live_runs_raw": [
+      {
+        "run": 1,
+        "raw_output": "1. **PR-01 and PR-03**  \n   - **PR-01:** \u201cThe system shall respond to requests within 3 seconds.\u201d  \n   - **PR-03:** \u201cThe system shall load all web pages in less than 30 seconds, with the exception of reports.\u201d  \n   - **Conflict type:** (a) Direct contradiction  \n   - **Explanation:** A web page load is a type of system request, so allowing non-report pages to take up to 30 seconds conflicts with the requirement that requests respond within 3 seconds.\n\n2. **U-01 and SE-01**  \n   - **U-01:** \u201cThe system shall use the user information captured from existing OCSCE database to provide authorization for employers.\u201d  \n   - **SE-01:** \u201cThe system shall require users to authenticate against Shibboleth with their RIT user IDs in order to access the system.\u201d  \n   - **Conflict type:** (a) Direct contradiction  \n   - **Explanation:** U-01 specifies employer authorization using existing OCSCE database information, while SE-01 requires users to authenticate through Shibboleth using RIT user IDs, creating incompatible access-control mechanisms for employers.\n\n3. **F-01 and F-02**  \n   - **F-01:** \u201cStudent and Employer evaluations shall have the following progress statuses: Submitted, Saved, Open, Pending, Manually Completed, and Archived. Refer to Section 2.3 for more detail.\u201d  \n   - **F-02:** \u201cStudent evaluations shall have the following evaluation approval statuses: Submitted, Approved, and Rejected.\u201d  \n   - **Conflict type:** (b) Terminology drift  \n   - **Explanation:** The term \u201cSubmitted\u201d is used as both a progress status and an evaluation approval status, creating ambiguity about which status dimension is meant when a Student evaluation is described as \u201cSubmitted.\u201d\n\n4. **F-02 and EV-09**  \n   - **F-02:** \u201cStudent evaluations shall have the following evaluation approval statuses: Submitted, Approved, and Rejected.\u201d  \n   - **EV-09:** \u201cThe Evaluator shall be able to accept or reject a submission.\u201d  \n   - **Conflict type:** (b) Terminology drift  \n   - **Explanation:** F-02 names the approval state \u201cApproved,\u201d while EV-09 uses the action \u201caccept,\u201d creating ambiguity about whether \u201caccept\u201d and \u201cApproved\u201d refer to the same evaluation outcome.\n\n5. **AD-10 and U-03**  \n   - **AD-10:** \u201cAn Administrator shall be able to update the status of any groups of evaluations.\u201d  \n   - **U-03:** \u201cThe system shall be able to update the status of submissions when supplied with a new status (manually or automatically).\u201d  \n   - **Conflict type:** (b) Terminology drift  \n   - **Explanation:** AD-10 refers to updating the status of \u201cevaluations,\u201d while U-03 refers to updating the status of \u201csubmissions,\u201d creating ambiguity about whether these are the same status-update capability or different objects.",
+        "pairs": [
+          {
+            "id_a": "PR-01",
+            "id_b": "PR-03",
+            "quote_a": "The system shall respond to requests within 3 seconds.",
+            "quote_b": "The system shall load all web pages in less than 30 seconds, with the exception of reports.",
+            "type": "Direct contradiction",
+            "explanation": "A web page load is a type of system request, so allowing non-report pages to take up to 30 seconds conflicts with the requirement that requests respond within 3 seconds."
+          },
+          {
+            "id_a": "U-01",
+            "id_b": "SE-01",
+            "quote_a": "The system shall use the user information captured from existing OCSCE database to provide authorization for employers.",
+            "quote_b": "The system shall require users to authenticate against Shibboleth with their RIT user IDs in order to access the system.",
+            "type": "Direct contradiction",
+            "explanation": "U-01 specifies employer authorization using existing OCSCE database information, while SE-01 requires users to authenticate through Shibboleth using RIT user IDs, creating incompatible access-control mechanisms for employers."
+          },
+          {
+            "id_a": "F-01",
+            "id_b": "F-02",
+            "quote_a": "Student and Employer evaluations shall have the following progress statuses: Submitted, Saved, Open, Pending, Manually Completed, and Archived. Refer to Section 2.3 for more detail.",
+            "quote_b": "Student evaluations shall have the following evaluation approval statuses: Submitted, Approved, and Rejected.",
+            "type": "Terminology drift",
+            "explanation": "The term \"Submitted\" is used as both a progress status and an evaluation approval status, creating ambiguity about which status dimension is meant when a Student evaluation is described as \"Submitted.\""
+          },
+          {
+            "id_a": "F-02",
+            "id_b": "EV-09",
+            "quote_a": "Student evaluations shall have the following evaluation approval statuses: Submitted, Approved, and Rejected.",
+            "quote_b": "The Evaluator shall be able to accept or reject a submission.",
+            "type": "Terminology drift",
+            "explanation": "F-02 names the approval state \"Approved,\" while EV-09 uses the action \"accept,\" creating ambiguity about whether \"accept\" and \"Approved\" refer to the same evaluation outcome."
+          },
+          {
+            "id_a": "AD-10",
+            "id_b": "U-03",
+            "quote_a": "An Administrator shall be able to update the status of any groups of evaluations.",
+            "quote_b": "The system shall be able to update the status of submissions when supplied with a new status (manually or automatically).",
+            "type": "Terminology drift",
+            "explanation": "AD-10 refers to updating the status of \"evaluations,\" while U-03 refers to updating the status of \"submissions,\" creating ambiguity about whether these are the same status-update capability or different objects."
+          }
+        ]
+      },
+      {
+        "run": 2,
+        "raw_output": "1. **F-01 and F-02**  \n   - **F-01:** \u201cStudent and Employer evaluations shall have the following progress statuses: Submitted, Saved, Open, Pending, Manually Completed, and Archived. Refer to Section 2.3 for more detail.\u201d  \n   - **F-02:** \u201cStudent evaluations shall have the following evaluation approval statuses: Submitted, Approved, and Rejected.\u201d  \n   - **Conflict type:** **(b) Terminology drift**  \n   - **Explanation:** Both requirements use the status name \u201cSubmitted\u201d for different status dimensions\u2014progress status and evaluation approval status\u2014creating ambiguity about whether \u201cSubmitted\u201d refers to the same state or two distinct states.\n\n2. **U-01 and SE-01**  \n   - **U-01:** \u201cThe system shall use the user information captured from existing OCSCE database to provide authorization for employers.\u201d  \n   - **SE-01:** \u201cThe system shall require users to authenticate against Shibboleth with their RIT user IDs in order to access the system.\u201d  \n   - **Conflict type:** **(b) Terminology drift**  \n   - **Explanation:** U-01 describes employer access control using OCSCE database information, while SE-01 states that users must authenticate through Shibboleth with RIT user IDs, creating ambiguity about whether employers are included in \u201cusers\u201d and how employer access is actually controlled.\n\n3. **U-04 and SE-01**  \n   - **U-04:** \u201cThe system shall use Shibboleth to authorize students, faculty, and OCSCE staff.\u201d  \n   - **SE-01:** \u201cThe system shall require users to authenticate against Shibboleth with their RIT user IDs in order to access the system.\u201d  \n   - **Conflict type:** **(b) Terminology drift**  \n   - **Explanation:** U-04 says Shibboleth is used to \u201cauthorize\u201d certain user groups, while SE-01 says Shibboleth is used to \u201cauthenticate\u201d users, creating ambiguity between authentication and authorization responsibilities.\n\n4. **ST-02 and EV-09**  \n   - **ST-02:** \u201cA Student shall be able to update their own work reports before submission unless it has been rejected.\u201d  \n   - **EV-09:** \u201cThe Evaluator shall be able to accept or reject a submission.\u201d  \n   - **Conflict type:** **(a) Direct contradiction**  \n   - **Explanation:** EV-09 requires evaluators to reject submitted work reports, but ST-02 states students may update work reports before submission \u201cunless it has been rejected,\u201d implying a rejected report cannot be updated even though rejection would occur after submission.\n\n5. **PR-01 and PR-03**  \n   - **PR-01:** \u201cThe system shall respond to requests within 3 seconds.\u201d  \n   - **PR-03:** \u201cThe system shall load all web pages in less than 30 seconds, with the exception of reports.\u201d  \n   - **Conflict type:** **(b) Terminology drift**  \n   - **Explanation:** PR-01 sets a 3-second response-time requirement for requests, while PR-03 allows web pages to load in up to 30 seconds, creating ambiguity about whether page loads are considered requests and which timing requirement governs them.",
+        "pairs": [
+          {
+            "id_a": "F-01",
+            "id_b": "F-02",
+            "quote_a": "Student and Employer evaluations shall have the following progress statuses: Submitted, Saved, Open, Pending, Manually Completed, and Archived. Refer to Section 2.3 for more detail.",
+            "quote_b": "Student evaluations shall have the following evaluation approval statuses: Submitted, Approved, and Rejected.",
+            "type": "Terminology drift",
+            "explanation": "Both requirements use the status name \"Submitted\" for different status dimensions\u2014progress status and evaluation approval status\u2014creating ambiguity about whether \"Submitted\" refers to the same state or two distinct states."
+          },
+          {
+            "id_a": "U-01",
+            "id_b": "SE-01",
+            "quote_a": "The system shall use the user information captured from existing OCSCE database to provide authorization for employers.",
+            "quote_b": "The system shall require users to authenticate against Shibboleth with their RIT user IDs in order to access the system.",
+            "type": "Terminology drift",
+            "explanation": "U-01 describes employer access control using OCSCE database information, while SE-01 states that users must authenticate through Shibboleth with RIT user IDs, creating ambiguity about whether employers are included in \"users\" and how employer access is actually controlled."
+          },
+          {
+            "id_a": "U-04",
+            "id_b": "SE-01",
+            "quote_a": "The system shall use Shibboleth to authorize students, faculty, and OCSCE staff.",
+            "quote_b": "The system shall require users to authenticate against Shibboleth with their RIT user IDs in order to access the system.",
+            "type": "Terminology drift",
+            "explanation": "U-04 says Shibboleth is used to \"authorize\" certain user groups, while SE-01 says Shibboleth is used to \"authenticate\" users, creating ambiguity between authentication and authorization responsibilities."
+          },
+          {
+            "id_a": "ST-02",
+            "id_b": "EV-09",
+            "quote_a": "A Student shall be able to update their own work reports before submission unless it has been rejected.",
+            "quote_b": "The Evaluator shall be able to accept or reject a submission.",
+            "type": "Direct contradiction",
+            "explanation": "EV-09 requires evaluators to reject submitted work reports, but ST-02 states students may update work reports before submission \"unless it has been rejected,\" implying a rejected report cannot be updated even though rejection would occur after submission."
+          },
+          {
+            "id_a": "PR-01",
+            "id_b": "PR-03",
+            "quote_a": "The system shall respond to requests within 3 seconds.",
+            "quote_b": "The system shall load all web pages in less than 30 seconds, with the exception of reports.",
+            "type": "Terminology drift",
+            "explanation": "PR-01 sets a 3-second response-time requirement for requests, while PR-03 allows web pages to load in up to 30 seconds, creating ambiguity about whether page loads are considered requests and which timing requirement governs them."
+          }
+        ]
+      },
+      {
+        "run": 3,
+        "raw_output": "1. **F-01 and F-02**  \n   - **F-01:** \u201cStudent and Employer evaluations shall have the following progress statuses: Submitted, Saved, Open, Pending, Manually Completed, and Archived. Refer to Section 2.3 for more detail.\u201d  \n   - **F-02:** \u201cStudent evaluations shall have the following evaluation approval statuses: Submitted, Approved, and Rejected.\u201d  \n   - **Conflict type:** **(b) Terminology drift**  \n   - **Explanation:** The term \u201cSubmitted\u201d is used as both a progress status and an evaluation approval status for Student evaluations, creating ambiguity about whether \u201cSubmitted\u201d refers to form completion state, approval state, or both.",
+        "pairs": [
+          {
+            "id_a": "F-01",
+            "id_b": "F-02",
+            "quote_a": "Student and Employer evaluations shall have the following progress statuses: Submitted, Saved, Open, Pending, Manually Completed, and Archived. Refer to Section 2.3 for more detail.",
+            "quote_b": "Student evaluations shall have the following evaluation approval statuses: Submitted, Approved, and Rejected.",
+            "type": "Terminology drift",
+            "explanation": "The term \"Submitted\" is used as both a progress status and an evaluation approval status for Student evaluations, creating ambiguity about whether \"Submitted\" refers to form completion state, approval state, or both."
+          }
+        ]
+      },
+      {
+        "run": 4,
+        "raw_output": "1. **U-01 and SE-01**  \n   - **U-01:** \u201cThe system shall use the user information captured from existing OCSCE database to provide authorization for employers.\u201d  \n   - **SE-01:** \u201cThe system shall require users to authenticate against Shibboleth with their RIT user IDs in order to access the system.\u201d  \n   - **Conflict type:** **(a) Direct contradiction**  \n   - **Explanation:** U-01 requires employer access control to use existing OCSCE database information, while SE-01 requires all users to authenticate through Shibboleth with RIT user IDs, which is mutually inconsistent for employers.\n\n2. **U-04 and SE-01**  \n   - **U-04:** \u201cThe system shall use Shibboleth to authorize students, faculty, and OCSCE staff.\u201d  \n   - **SE-01:** \u201cThe system shall require users to authenticate against Shibboleth with their RIT user IDs in order to access the system.\u201d  \n   - **Conflict type:** **(b) Terminology drift**  \n   - **Explanation:** U-04 says Shibboleth is used to \u201cauthorize\u201d only students, faculty, and OCSCE staff, while SE-01 says Shibboleth is used to \u201cauthenticate\u201d users generally, creating ambiguity about whether Shibboleth is for authentication, authorization, or both, and which user classes are included.\n\n3. **F-01 and F-02**  \n   - **F-01:** \u201cStudent and Employer evaluations shall have the following progress statuses: Submitted, Saved, Open, Pending, Manually Completed, and Archived.\u201d  \n   - **F-02:** \u201cStudent evaluations shall have the following evaluation approval statuses: Submitted, Approved, and Rejected.\u201d  \n   - **Conflict type:** **(b) Terminology drift**  \n   - **Explanation:** Both requirements use the status name \u201cSubmitted\u201d for Student evaluations, but in F-01 it is a progress status and in F-02 it is an evaluation approval status, creating ambiguity about which status dimension \u201cSubmitted\u201d refers to.\n\n4. **AD-10 and U-03**  \n   - **AD-10:** \u201cAn Administrator shall be able to update the status of any groups of evaluations.\u201d  \n   - **U-03:** \u201cThe system shall be able to update the status of submissions when supplied with a new status (manually or automatically).\u201d  \n   - **Conflict type:** **(b) Terminology drift**  \n   - **Explanation:** AD-10 refers to updating the status of \u201cevaluations,\u201d while U-03 refers to updating the status of \u201csubmissions,\u201d creating ambiguity about whether the same status-update capability applies to evaluations, submissions, or two different objects.\n\n5. **AD-07 and F-01**  \n   - **AD-07:** \u201cAn Administrator shall be able to archive Student/Employer forms.\u201d  \n   - **F-01:** \u201cStudent and Employer evaluations shall have the following progress statuses: Submitted, Saved, Open, Pending, Manually Completed, and Archived.\u201d  \n   - **Conflict type:** **(b) Terminology drift**  \n   - **Explanation:** AD-07 applies \u201carchive\u201d to Student/Employer forms, while F-01 defines \u201cArchived\u201d as a progress status of evaluations, creating ambiguity about whether archiving applies to forms, evaluations, or both.",
+        "pairs": [
+          {
+            "id_a": "U-01",
+            "id_b": "SE-01",
+            "quote_a": "The system shall use the user information captured from existing OCSCE database to provide authorization for employers.",
+            "quote_b": "The system shall require users to authenticate against Shibboleth with their RIT user IDs in order to access the system.",
+            "type": "Direct contradiction",
+            "explanation": "U-01 requires employer access control to use existing OCSCE database information, while SE-01 requires all users to authenticate through Shibboleth with RIT user IDs, which is mutually inconsistent for employers."
+          },
+          {
+            "id_a": "U-04",
+            "id_b": "SE-01",
+            "quote_a": "The system shall use Shibboleth to authorize students, faculty, and OCSCE staff.",
+            "quote_b": "The system shall require users to authenticate against Shibboleth with their RIT user IDs in order to access the system.",
+            "type": "Terminology drift",
+            "explanation": "U-04 says Shibboleth is used to \"authorize\" only students, faculty, and OCSCE staff, while SE-01 says Shibboleth is used to \"authenticate\" users generally, creating ambiguity about whether Shibboleth is for authentication, authorization, or both, and which user classes are included."
+          },
+          {
+            "id_a": "F-01",
+            "id_b": "F-02",
+            "quote_a": "Student and Employer evaluations shall have the following progress statuses: Submitted, Saved, Open, Pending, Manually Completed, and Archived.",
+            "quote_b": "Student evaluations shall have the following evaluation approval statuses: Submitted, Approved, and Rejected.",
+            "type": "Terminology drift",
+            "explanation": "Both requirements use the status name \"Submitted\" for Student evaluations, but in F-01 it is a progress status and in F-02 it is an evaluation approval status, creating ambiguity about which status dimension \"Submitted\" refers to."
+          },
+          {
+            "id_a": "AD-10",
+            "id_b": "U-03",
+            "quote_a": "An Administrator shall be able to update the status of any groups of evaluations.",
+            "quote_b": "The system shall be able to update the status of submissions when supplied with a new status (manually or automatically).",
+            "type": "Terminology drift",
+            "explanation": "AD-10 refers to updating the status of \"evaluations,\" while U-03 refers to updating the status of \"submissions,\" creating ambiguity about whether the same status-update capability applies to evaluations, submissions, or two different objects."
+          },
+          {
+            "id_a": "AD-07",
+            "id_b": "F-01",
+            "quote_a": "An Administrator shall be able to archive Student/Employer forms.",
+            "quote_b": "Student and Employer evaluations shall have the following progress statuses: Submitted, Saved, Open, Pending, Manually Completed, and Archived.",
+            "type": "Terminology drift",
+            "explanation": "AD-07 applies \"archive\" to Student/Employer forms, while F-01 defines \"Archived\" as a progress status of evaluations, creating ambiguity about whether archiving applies to forms, evaluations, or both."
+          }
+        ]
+      },
+      {
+        "run": 5,
+        "raw_output": "1. **PR-01 and PR-03**  \n   - **PR-01:** \u201cThe system shall respond to requests within 3 seconds.\u201d  \n   - **PR-03:** \u201cThe system shall load all web pages in less than 30 seconds, with the exception of reports.\u201d  \n   - **Conflict type:** **(a) Direct contradiction**  \n   - **Explanation:** A web page load is a type of request, so PR-01 requires completion within 3 seconds while PR-03 permits non-report pages to take up to 30 seconds.\n\n2. **U-04 and SE-01**  \n   - **U-04:** \u201cThe system shall use Shibboleth to authorize students, faculty, and OCSCE staff.\u201d  \n   - **SE-01:** \u201cThe system shall require users to authenticate against Shibboleth with their RIT user IDs in order to access the system.\u201d  \n   - **Conflict type:** **(b) Terminology drift**  \n   - **Explanation:** U-04 uses \u201cauthorize\u201d and limits the Shibboleth population to students, faculty, and OCSCE staff, while SE-01 uses \u201cauthenticate\u201d and applies Shibboleth to \u201cusers\u201d generally, creating ambiguity about both the security function and covered user classes.\n\n3. **F-02 and EV-09**  \n   - **F-02:** \u201cStudent evaluations shall have the following evaluation approval statuses: Submitted, Approved, and Rejected.\u201d  \n   - **EV-09:** \u201cThe Evaluator shall be able to accept or reject a submission.\u201d  \n   - **Conflict type:** **(b) Terminology drift**  \n   - **Explanation:** F-02 names the positive approval status \u201cApproved,\u201d while EV-09 describes the evaluator action as \u201caccept,\u201d creating ambiguity over whether \u201caccept\u201d and \u201cApproved\u201d are the same state/action.\n\n4. **F-01 and S-02**  \n   - **F-01:** \u201cStudent and Employer evaluations shall have the following progress statuses: Submitted, Saved, Open, Pending, Manually Completed, and Archived. Refer to Section 2.3 for more detail.\u201d  \n   - **S-02:** \u201cThe system shall be able to search forms based on student last name, student first name, student ID, company name, term, department, advisor\u2019s RIT Computer Account user name, student progress status, evaluation progress status, and employer evaluation status.\u201d  \n   - **Conflict type:** **(b) Terminology drift**  \n   - **Explanation:** F-01 defines progress statuses for \u201cStudent and Employer evaluations,\u201d while S-02 separately refers to \u201cstudent progress status,\u201d \u201cevaluation progress status,\u201d and \u201cemployer evaluation status,\u201d making it unclear whether these are the same status model or distinct status concepts.",
+        "pairs": [
+          {
+            "id_a": "PR-01",
+            "id_b": "PR-03",
+            "quote_a": "The system shall respond to requests within 3 seconds.",
+            "quote_b": "The system shall load all web pages in less than 30 seconds, with the exception of reports.",
+            "type": "Direct contradiction",
+            "explanation": "A web page load is a type of request, so PR-01 requires completion within 3 seconds while PR-03 permits non-report pages to take up to 30 seconds."
+          },
+          {
+            "id_a": "U-04",
+            "id_b": "SE-01",
+            "quote_a": "The system shall use Shibboleth to authorize students, faculty, and OCSCE staff.",
+            "quote_b": "The system shall require users to authenticate against Shibboleth with their RIT user IDs in order to access the system.",
+            "type": "Terminology drift",
+            "explanation": "U-04 uses \"authorize\" and limits the Shibboleth population to students, faculty, and OCSCE staff, while SE-01 uses \"authenticate\" and applies Shibboleth to \"users\" generally, creating ambiguity about both the security function and covered user classes."
+          },
+          {
+            "id_a": "F-02",
+            "id_b": "EV-09",
+            "quote_a": "Student evaluations shall have the following evaluation approval statuses: Submitted, Approved, and Rejected.",
+            "quote_b": "The Evaluator shall be able to accept or reject a submission.",
+            "type": "Terminology drift",
+            "explanation": "F-02 names the positive approval status \"Approved,\" while EV-09 describes the evaluator action as \"accept,\" creating ambiguity over whether \"accept\" and \"Approved\" are the same state/action."
+          },
+          {
+            "id_a": "F-01",
+            "id_b": "S-02",
+            "quote_a": "Student and Employer evaluations shall have the following progress statuses: Submitted, Saved, Open, Pending, Manually Completed, and Archived. Refer to Section 2.3 for more detail.",
+            "quote_b": "The system shall be able to search forms based on student last name, student first name, student ID, company name, term, department, advisor's RIT Computer Account user name, student progress status, evaluation progress status, and employer evaluation status.",
+            "type": "Terminology drift",
+            "explanation": "F-01 defines progress statuses for \"Student and Employer evaluations,\" while S-02 separately refers to \"student progress status,\" \"evaluation progress status,\" and \"employer evaluation status,\" making it unclear whether these are the same status model or distinct status concepts."
+          }
+        ]
+      }
+    ],
+    "verdict": "PARTIAL_MATCH",
+    "reasoning": "The submission shows genuine but limited overlap with the stable set. It captures the F-02 'Submitted' ambiguity (though paired with Section 2.3 narrative rather than F-01, it's the same core inconsistency about the term 'Submitted' spanning progress/approval status categories) and it uses U-01's authorization quote as an anchor (though paired with the Section 2.6 JobZone narrative rather than SE-01's Shibboleth requirement, both flag the same underlying employer-authentication ambiguity). These are meaningful thematic hits on two of the four stable pairs, but the exact pairings differ from what recurred across independent runs, and PR-01 vs PR-03 and U-04 vs SE-01 are missed entirely. The remaining five submitted pairs are novel and unconfirmed by the stable set. This is more than a one-off - it clearly gravitates toward the same problematic requirements (F-02, U-01) that the prompt reliably surfaces - but it does not reproduce the specific stable contradictions well enough to call it a strong match.",
+    "recommend_teacher_review": false
+  }
+}

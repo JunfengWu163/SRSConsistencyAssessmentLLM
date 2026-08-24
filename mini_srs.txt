@@ -1,0 +1,30 @@
+Co-op Evaluation System (CES) — Requirements Excerpt
+Source: Software Requirements Specification, Co-op Evaluation System, RIT Senior Project 2014-2015.
+This is a 20-requirement excerpt for classroom use. Every requirement below is copied
+verbatim, with its original ID and priority, from the full 100+ requirement source document.
+It was curated specifically because these requirements are involved in real inconsistencies
+found across repeated independent LLM runs against the full document (not invented for
+this excerpt) — plus a small number of ordinary, non-conflicting requirements included for
+realism.
+
+Number  Priority        Requirement
+F-01    High            Student and Employer evaluations shall have the following progress statuses: Submitted, Saved, Open, Pending, Manually Completed, and Archived. Refer to Section 2.3 for more detail.
+F-02    High            Student evaluations shall have the following evaluation approval statuses: Submitted, Approved, and Rejected.
+EV-09   High            The Evaluator shall be able to accept or reject a submission.
+EV-13   Low             An Evaluator shall be able to change the status of a work report from archived to open.
+S-02    High            The system shall be able to search forms based on student last name, student first name, student ID, company name, term, department, advisor's RIT Computer Account user name, student progress status, evaluation progress status, and employer evaluation status.
+AD-01   High            An Administrator shall be able to search Student and Employer evaluations.
+AD-02   High            An Administrator shall be able to search Student and Employer submissions.
+EV-01   High            The Evaluator shall be able to view Student submissions associated with their department.
+EV-05   Low             The Evaluator shall be able to view Student submissions associated with double majors in their department.
+EV-02   High            The Evaluator shall be able to view Employer submissions associated with their department.
+EV-06   Low             The Evaluator shall be able to view Employer submissions associated with double majors in their department.
+U-04    High            The system shall use Shibboleth to authorize students, faculty, and OCSCE staff.
+SE-01   High            The system shall require users to authenticate against Shibboleth with their RIT user IDs in order to access the system.
+U-01    High            The system shall use the user information captured from existing OCSCE database to provide authorization for employers.
+AD-10   Low             An Administrator shall be able to update the status of any groups of evaluations.
+U-03    High            The system shall be able to update the status of submissions when supplied with a new status (manually or automatically).
+PR-01   High            The system shall respond to requests within 3 seconds.
+PR-03   Medium          The system shall load all web pages in less than 30 seconds, with the exception of reports.
+N-07    Out of Scope    The system shall send a notification email to a Student or Employer when their evaluation has been rejected.
+ST-01   High            A Student shall be able to view their own work reports.

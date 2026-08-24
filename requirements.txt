@@ -1,0 +1,3 @@
+anthropic>=0.122
+openai>=3.3
+markitdown>=0.1.7

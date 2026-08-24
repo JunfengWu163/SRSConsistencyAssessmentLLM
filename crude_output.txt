@@ -1,0 +1,38 @@
+I reviewed this SRS document and found several consistency issues:
+
+## 1. Requirement Numbering Errors
+- **AD-07/AD-08 to AD-28**: The Administrator requirements table jumps from AD-08 to AD-09 correctly initially, but then jumps from **AD-17 directly to AD-28**, then back down to **AD-19, AD-20, AD-21, AD-22**. This is a sequential numbering error — AD-28 appears out of place and should likely be AD-18.
+- **EV-07 to EV-09**: The Evaluator requirements skip from EV-07 to EV-09, with no EV-08 present.
+- **Section 4.1.9 Exceptions**: Uses numbered list "3, 4" instead of continuing "1, 2" pattern used elsewhere (also seen in 4.1.21).
+
+## 2. Table of Contents vs. Section Title Mismatches
+- ToC lists **"4.1.6 Add OCSCE User"** and **"4.1.7 Remove OCSCE User"**, but the actual section headers (page 23-24) are titled **"4.1.6 Add an Administrator"** and **"4.1.7 Remove an Administrator"**.
+- ToC lists **"4.3.2 Submit a Co-op Evaluation"** and **"4.3.2 Save a Co-op Evaluation"** — both numbered **4.3.2**, a duplicate section number (Save a Co-op Evaluation should be 4.3.3, cascading a renumbering issue through 4.3.4 and 4.3.5).
+
+## 3. Terminology Inconsistency
+- Section 2.3 states the Saved state "will be referred to as 'In Progress' in the user interface," but use cases throughout Section 4 (e.g., 4.4.4, 4.3.3) reference links like **"Save MM/DD/YYYY"** rather than "In Progress," which is inconsistent with the stated UI convention.
+- The Archived state is noted as formerly called "Past Pending," but this old terminology isn't used consistently anywhere else, so the note seems orphaned/unnecessary if not referenced again.
+- "OCSCE User" (ToC, requirement AD-28) vs. "Administrator" (actual use case titles 4.1.6/4.1.7) — inconsistent naming for the same role/concept.
+
+## 4. Requirement Priority Contradictions
+- Section 3.1.4 (**Reports**) and 3.1.5 (**Email Notifications**) are almost entirely marked **"Out of Scope"**, yet:
+  - Section 1.4 (Project Scope) states reports and form generation are features they intend to "greatly improve."
+  - Use case 4.1.4 ("Check Status of Emails") and 4.1.5 ("Resend All Failed Emails") describe detailed normal flows for email notification management, despite the corresponding requirements (N-01 through N-12) being marked entirely **Out of Scope**. This is a direct contradiction — detailed use cases exist for functionality declared out of scope.
+  - Similarly, AD-12 through AD-16 (notification creation/editing/resending/report generation) are Out of Scope, but detailed use cases 4.1.4 and 4.1.5 fully describe this functionality.
+
+## 5. Diagram/Actor Inconsistency
+- The Use Case Context diagram in 4.1.1 (page 20) shows bubbles like "Check Status of **Student** Emails" and "Resend All Failed **Student** Emails," but the corresponding use case sections (4.1.4, 4.1.5) describe handling **both** Student and Employer emails, not just Student.
+
+## 6. Cross-Reference Errors
+- Requirement N-05 states "(Use Case 4.1.4)" — but N-05 itself is marked **Out of Scope**, while use case 4.1.4 is written as a fully normal, in-scope use case with no exceptions marked. This mismatch in scope status between a requirement and its associated use case is confusing.
+
+## 7. Missing Section Number
+- The Table of Contents (page 3) shows "4.1.8 Add Academic Department User" and "4.1.9 Delete Academic Department User" **without hyperlink/underline formatting** unlike all surrounding entries, suggesting these were added later and inconsistently formatted compared to the rest of the ToC.
+
+## 8. Terminology: "Progress Status" vs "Evaluation Status"
+- F-01 refers to "progress statuses" and F-02 refers to "evaluation approval statuses," but later sections (4.1.24, 4.1.25, AD-10, AD-11) simply use "evaluation status" ambiguously, without clarifying whether they mean the progress status or approval status — this could cause implementation confusion.
+
+## 9. Version History Gap
+- The revision history jumps from v1.7 (Feb 18, 2015) to v1.8 (March 15, 2015) to v1.9 (May 16, 2015) with large time gaps and no explanation of what substantial changes (e.g., the Reports/Notifications sections being marked "Out of Scope") occurred between versions — given that earlier sections (1.4, 2.6) discuss reports and notifications as in-scope goals, this suggests the scope changed significantly late in the project without full document reconciliation.
+
+Would you like me to go through and propose specific corrected numbering/text for any of these sections?

@@ -1,0 +1,49 @@
+# SRS Inconsistency Review
+
+1. **F-04 vs. Section 2.3 narrative**
+   - Quote 1 (F-04): "The system shall automatically change the progress status of all evaluations from Pending to Open after a configurable number of weeks before the end of a Student's co­op."
+   - Quote 2 (Sec 2.3): "Three weeks from the end of the term, all evaluations will be changed from Pending to Open."
+   - Type: (b) Terminology drift
+   - Explanation: F-04 describes the trigger as "a configurable number of weeks," while Section 2.3 states a fixed, hard-coded value of "three weeks," leaving it ambiguous whether the timing is meant to be configurable or fixed.
+
+2. **AD-16 vs. Section 3.1.4 narrative (R-series)**
+   - Quote 1 (AD-16): "An Administrator shall be able to generate reports." (marked "Out of Scope")
+   - Quote 2 (Section 1.4 Project Scope): "Several features that exist in the current system, but need to be drastically improved, are report generation, form generation, and error messages... we intend to greatly improve their usability."
+   - Type: (d) Scope confusion
+   - Explanation: The project scope narrative explicitly commits to improving report generation as part of the project, which appears to contradict AD-16 and the entire R-series being marked "Out of Scope," even though this may simply reflect a later re-scoping decision not reconciled with Section 1.4.
+
+3. **E-01 vs. N-11**
+   - Quote 1 (E-01): "The system shall be able to automatically save non­submitted evaluation forms." (Priority: Low)
+   - Quote 2 (N-11): "The system shall send an email notification to Students and Employers when an evaluation has been Saved, but not submitted for a period of two weeks." (Priority: Out of Scope)
+   - Type: (d) Scope confusion
+   - Explanation: N-11 presumes a distinct "Saved but not submitted" state reachable via manual save, which could be read as conflicting with E-01's "automatic" saving concept, creating ambiguity about whether saving is automatic, manual, or both.
+
+4. **AD-19 vs. 4.1.9 Delete Academic Department User (title/use case)**
+   - Quote 1 (AD-19): "An Administrator shall be able to add/remove Academic Department (Evaluator) users from the system."
+   - Quote 2 (TOC/Section 4.1.9 title): "Delete Academic Department User"
+   - Type: (b) Terminology drift
+   - Explanation: The requirement AD-19 uses "remove" while the corresponding use case is titled "Delete," and elsewhere the use case body (4.1.9) also says "removed" ("Administrator successfully removed the administrator from the system"), leaving unclear whether "remove" and "delete" denote the same operation (e.g., soft-disable vs. hard delete).
+
+5. **AD-08 vs. 4.1.17/4.1.21 Exceptions ("Delete")**
+   - Quote 1 (AD-08): "An Administrator shall be able to delete forms that have no submissions associated with them."
+   - Quote 2 (4.1.17 Exception): "If in step 3 of the normal flow the form to be deleted has an existing employer submission, then... the form cannot be deleted."
+   - Type: (b) Terminology drift
+   - Explanation: AD-08 restricts deletion to forms with "no submissions," but the use case exception refers only to "existing employer submission" for Employer forms and a separate "existing student submission" for Student forms (4.1.21), leaving ambiguous whether "submissions" in AD-08 means both types collectively or is tracked/enforced separately per form type.
+
+6. **U-01 vs. Section 2.6 (JobZone dependency)**
+   - Quote 1 (U-01): "The system shall use the user information captured from existing OCSCE database to provide authorization for employers."
+   - Quote 2 (Section 2.6): "JobZone may become a potential dependency. Right now employers can log in there without an RIT computer account, and the hope is that the CES can get the authentication token from JobZone to authenticate the user on the Co­op Evaluation System."
+   - Type: (c) Priority-vs-narrative conflict
+   - Explanation: U-01 is marked "High" priority and asserts the OCSCE database will be used for employer authorization, while the narrative in 2.6 presents JobZone token-based authentication as the actual intended (but unresolved) mechanism, conflicting on which system is authoritative for employer authentication.
+
+7. **AD-10 vs. U-03**
+   - Quote 1 (AD-10): "An Administrator shall be able to update the status of any groups of evaluations." (Priority: Low)
+   - Quote 2 (U-03): "The system shall be able to update the status of submissions when supplied with a new status (manually or automatically)." (Priority: High)
+   - Type: (c) Priority-vs-narrative conflict
+   - Explanation: U-03 (High priority) implies bulk/manual status updates to submissions are a core, mandatory system capability, yet the closely related administrator-facing capability to update "any groups of evaluations" (AD-10) is marked only "Low" priority, creating tension over whether this functionality is essential or a stretch goal.
+
+8. **F-02 vs. Section 2.3 (state diagram)**
+   - Quote 1 (F-02): "Student evaluations shall have the following evaluation approval statuses: Submitted, Approved, and Rejected."
+   - Quote 2 (Section 2.3 diagram/text): "If the evaluation is approved, nothing else will happen. If the evaluation is rejected, the evaluation will go back to the Saved state."
+   - Type: (b) Terminology drift
+   - Explanation: F-02 lists "Submitted" as an approval status alongside "Approved" and "Rejected," but the Section 2.3 narrative treats "Submitted" as a progress status (distinct from F-01's progress states) that precedes the approval decision, blurring the line between progress status and approval status terminology.
