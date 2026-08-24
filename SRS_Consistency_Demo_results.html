@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=23490365">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c93d34ad">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7820,7 +7820,7 @@ this notebook.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=41e5d271">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=18c532c2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7865,7 +7865,7 @@ least) four:</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9db95157">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bc02eb6b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7926,7 +7926,7 @@ ST-01   High            A Student shall be able to view their own work reports.
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f857b142">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=01020cfe">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7950,7 +7950,7 @@ live, against the excerpt above.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f0fcdb05">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fb9ded7d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7979,39 +7979,36 @@ live, against the excerpt above.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre># Consistency Review of CES Requirements Excerpt
+<pre># Consistency Analysis: Co-op Evaluation System SRS Excerpt
 
-I identified several inconsistencies, ranging from clear contradictions to ambiguous overlaps. These are grouped by theme.
+After reviewing the 20 requirements, I've identified several consistency issues:
 
-## 1. Conflicting Status Vocabularies (F-01 vs. F-02)
-
+## 1. **Conflicting Status Sets for Evaluations (F-01 vs. F-02)**
 - **F-01** defines evaluation *progress* statuses as: Submitted, Saved, Open, Pending, Manually Completed, Archived.
-- **F-02** defines *approval* statuses (for Student evaluations only) as: Submitted, Approved, Rejected.
+- **F-02** defines *approval* statuses as: Submitted, Approved, Rejected.
+- **Issue:** "Submitted" appears in both status sets, and "Approved"/"Rejected" (from F-02) never appear in F-01's progress status list, nor is there a clear mapping showing how progress status and approval status interact. It's ambiguous whether these are two independent state machines tracked simultaneously, or whether they should have been unified. If independent, the document never clarifies how "Rejected" (approval) relates to "Archived" or "Open" (progress).
 
-**Issue:** "Submitted" appears in both lists as if it belongs to two different status dimensions simultaneously. It's unclear whether an evaluation has one status field or two parallel/independent status tracks (progress vs. approval), and if independent, how "Submitted" in one relates to "Submitted" in the other. There's also an asymmetry: F-02 only covers **Student** evaluations — it's unclear if Employer evaluations have an approval status at all, despite F-01 covering both Student and Employer evaluations under progress status.
+## 2. **EV-09 Contradicts F-02's Defined Statuses**
+- **EV-09** states the Evaluator can "accept or reject a submission," implying an outcome of **Accepted**/**Rejected**.
+- **F-02** defines the approval status vocabulary as **Approved**/**Rejected** (not "Accepted").
+- **Issue:** Terminology mismatch — "accept" vs. "approve." This could be a wording inconsistency or could imply two different actions/status fields were conflated.
 
-## 2. Status Transition Contradiction (EV-13 vs. F-01/EV-09)
+## 3. **EV-13 Contradicts the F-01 Status Model**
+- **EV-13** allows an Evaluator to change status from **Archived → Open**.
+- **F-01** lists statuses including Archived and Open, but there's no defined workflow/state-transition diagram in this excerpt confirming Archived→Open is valid. More importantly, **U-03** (below) states status updates happen when "supplied with a new status," and **AD-10** gives this bulk-update power to **Administrators**, not Evaluators — raising a role-permission conflict: EV-13 grants a status-change capability to Evaluators that overlaps with/contradicts the Administrator-centric status-management model in AD-10.
 
-- **EV-13** allows an Evaluator to move a work report from **Archived → Open**.
-- **F-01** lists Archived seemingly as a terminal/final status (alongside "Manually Completed"), with no stated mechanism elsewhere for reopening.
-- **EV-09** grants Evaluators the power to "accept or reject a submission" but doesn't mention reopening archived items, nor is it clear how EV-09's accept/reject maps to F-01's or F-02's statuses (Approved/Rejected vs. Submitted/Pending/etc.).
-
-**Issue:** It's unclear whether "Archived" is truly a terminal state or reversible, and the requirements don't specify how EV-13's transition interacts with the approval status in F-02.
-
-## 3. Overlapping/Redundant Authority: Search (S-02, AD-01, AD-02)
-
-- **S-02** states "the system" shall support searching forms by a long list of criteria — actor-agnostic.
-- **AD-01** says an Administrator shall search Student/Employer *evaluations*.
-- **AD-02** says an Administrator shall search Student/Employer *submissions*.
-
-**Issue:** "Forms," "evaluations," and "submissions" are used inconsistently/interchangeably without definition, making it unclear if S-02 subsumes AD-01/AD-02 or if these are distinct search capabilities. It's also unclear whether the search capability in S-02 is available to roles other than Administrator (e.g., Evaluators), since S-02 doesn't restrict the actor while
+## 4. **Overlapping/Redundant Search Authority (S-02, AD-01, AD-02)**
+- **S-02** states "the system" shall support searching forms by numerous criteria (no actor specified).
+- **AD-01** grants Administrators the ability to search Student/Employer *evaluations*.
+- **AD-02** grants Administrators the ability to search Student/Employer *submissions*.
+- **Issue:** It's unclear if S-02's system-wide search capability is meant to be the same feature as AD-01/AD-02 rest
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c43f943e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cab7aec8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8025,7 +8022,7 @@ talk is drawn from.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5cb4b1be">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3efef9d4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8072,7 +8069,7 @@ Only quote text that literally appears in the attached document. If not reasonab
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d7d7f287">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cc9add6d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8099,49 +8096,62 @@ Only quote text that literally appears in the attached document. If not reasonab
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre># Consistency Review of Co-op Evaluation System (CES) SRS Excerpt
+<pre># Consistency Review — Co-op Evaluation System SRS Excerpt
 
-1. **F-01 / F-02** — Terminology drift
-   - F-01: *"Student and Employer evaluations shall have the following progress statuses: Submitted, Saved, Open, Pending, Manually Completed, and Archived."*
-   - F-02: *"Student evaluations shall have the following evaluation approval statuses: Submitted, Approved, and Rejected."*
-   - **Explanation:** Both requirements use the term "Submitted" as a status value within a status set for the same object (Student evaluations), but F-01 and F-02 define two different, seemingly overlapping status taxonomies without clarifying whether "progress status" and "evaluation approval status" are independent parallel attributes or conflicting classification schemes.
+1. **F-01 vs. F-02** — Terminology drift
+   - F-01: "Student and Employer evaluations shall have the following progress statuses: Submitted, Saved, Open, Pending, Manually Completed, and Archived."
+   - F-02: "Student evaluations shall have the following evaluation approval statuses: Submitted, Approved, and Rejected."
+   - Type: (b)
+   - Both requirements define a status set for "Student evaluations" that includes overlapping/similar terms (e.g., "Submitted" appears in both, but the two lists are entirely different and it's unclear whether "progress status" and "evaluation approval status" are distinct parallel attributes or conflicting redefinitions of the same field.
 
-2. **F-02 / EV-09** — Terminology drift
-   - F-02: *"Student evaluations shall have the following evaluation approval statuses: Submitted, Approved, and Rejected."*
-   - EV-09: *"The Evaluator shall be able to accept or reject a submission."*
-   - **Explanation:** F-02 defines the approval outcome vocabulary as "Approved/Rejected," while EV-09 uses "accept or reject," leaving it ambiguous whether "accept" is synonymous with "Approved" or represents a distinct, undefined status.
+2. **EV-13 vs. F-01** — Priority-vs-narrative conflict
+   - EV-13: "An Evaluator shall be able to change the status of a work report from archived to open." (Priority: Low)
+   - F-01: "Student and Employer evaluations shall have the following progress statuses: Submitted, Saved, Open, Pending, Manually Completed, and Archived." (Priority: High)
+   - Type: (c)
+   - EV-13 depends entirely on the Archived/Open statuses defined as High priority in F-01, yet the capability to transition between these core statuses is itself marked Low priority, creating a mismatch between the criticality of the underlying status model and the mechanism to manipulate it.
 
-3. **EV-13 / F-01** — Direct contradiction
-   - EV-13: *"An Evaluator shall be able to change the status of a work report from archived to open."*
-   - F-01: *"Student and Employer evaluations shall have the following progress statuses: Submitted, Saved, Open, Pending, Manually Completed, and Archived."*
-   - **Explanation:** F-01 lists "Archived" as a status seemingly terminal within the defined progress-status set (with no stated transition rules back to "Open"), while EV-13 asserts a reverse transition from Archived to Open is permitted, and it is unclear whether "work report" here is the same entity as the "evaluation" governed by F-01's status model.
+3. **EV-09 vs. F-02** — Terminology drift
+   - EV-09: "The Evaluator shall be able to accept or reject a submission."
+   - F-02: "Student evaluations shall have the following evaluation approval statuses: Submitted, Approved, and Rejected."
+   - Type: (b)
+   - EV-09 uses "accept" while F-02 uses the status term "Approved," leaving it ambiguous whether "accept" is meant to be synonymous with setting the "Approved" status or represents a separate, undefined action.
 
-4. **EV-13 priority vs. F-01/EV-09 implied mandatory workflow** — Priority-vs-narrative conflict
-   - EV-13 (Priority: Low): *"An Evaluator shall be able to change the status of a work report from archived to open."*
-   - F-01 (Priority: High): *"Student and Employer evaluations shall have the following progress statuses: Submitted, Saved, Open, Pending, Manually Completed, and Archived."*
-   - **Explanation:** F-01 (High priority) establishes "Archived" as a core, mandatory status in the system's primary workflow, yet the only requirement enabling reversal out of that status (EV-13) is marked Low priority, implying the archived-to-open transition capability could be dropped despite being seemingly necessary to fully support the High-priority status model.
+4. **EV-01/EV-02 vs. EV-05/EV-06** — Priority-vs-narrative conflict
+   - EV-01: "The Evaluator shall be able to view Student submissions associated with their department." (High)
+   - EV-05: "The Evaluator shall be able to view Student submissions associated with double majors in their department." (Low)
+   - Type: (c)
+   - EV-05 is a specific subset/edge case of the general viewing capability in EV-01, and its designation as Low priority alongside EV-01's High priority is inconsistent if double-major students' submissions are "associated with their department" per EV-01's own wording, implying EV-01 should already mandate coverage EV-05 treats as optional.
 
-5. **EV-01 / EV-05 and EV-02 / EV-06** — Priority-vs-narrative conflict
-   - EV-01 (High): *"The Evaluator shall be able to view Student submissions associated with their department."*
-   - EV-05 (Low): *"The Evaluator shall be able to view Student submissions associated with double majors in their department."*
-   - **Explanation:** EV-01 is stated broadly and with High priority as covering "Student submissions associated with their department," which would logically include double-major students in that department, yet EV-05 separately carves out double-major visibility as a distinct Low-priority capability, creating ambiguity as to whether double-major access is already mandatorily included in EV-01 or is a separable, optional feature (the same inconsistency pattern applies to EV-02/EV-06).
+5. **U-04 vs. U-01** — Direct contradiction
+   - U-04: "The system shall use Shibboleth to authorize students, faculty, and OCSCE staff."
+   - U-01: "The system shall use the user information captured from existing OCSCE database to provide authorization for employers."
+   - Type: (a)
+   - Both requirements name Shibboleth (U-04, also SE-01) as the authorization mechanism for one set of users while U-01 assigns a completely different, non-Shibboleth authorization source for employers, and it is unclear/contradictory whether "authorize" in U-04 is meant to universally cover all user types including employers or explicitly exclude them — the boundary is not stated, creating a potential direct conflict if employers are ever implied to be covered by U-04's general authorization mandate.
 
-6. **U-04 / U-01** — Terminology drift
-   - U-04: *"The system shall use Shibboleth to authorize students, faculty, and OCSCE staff."*
-   - U-01: *"The system shall use the user information captured from existing OCSCE database to provide authorization for employers."*
-   - **Explanation:** U-04 states Shibboleth is used to "authorize" students/faculty/staff while U-01 states a separate OCSCE database mechanism "provides authorization" for employers, and combined with SE-01's use of "authenticate," the document inconsistently uses "authorize" and "authenticate" for what appear to be the same Shibboleth-based login mechanism, leaving unclear whether authorization and authentication are being treated as distinct concepts or conflated.
+6. **U-04 vs. SE-01** — Terminology drift
+   - U-04: "The system shall use Shibboleth to authorize students, faculty, and OCSCE staff."
+   - SE-01: "The system shall require users to authenticate against Shibboleth with their RIT user IDs in order to access the system."
+   - Type: (b)
+   - U-04 uses "authorize" while SE-01 uses "authenticate" for what appears to be the same Shibboleth interaction, and SE-01's "users" is broader/unscoped compared to U-04's specific list (students, faculty, OCSCE staff), leaving ambiguous whether authentication and authorization are being conflated or are distinct steps with different user scopes.
 
-7. **N-07 / F-02** — Scope confusion
-   - N-07 (Out of Scope): *"The system shall send a notification email to a Student or Employer when their evaluation has been rejected."*
-   - F-02 (High): *"Student evaluations shall have the following evaluation approval statuses: Submitted, Approved, and Rejected."*
-   - **Explanation:** F-02 establishes "Rejected" as a mandatory, High-priority evaluation status, which appears to necessitate a notification mechanism, but N-07 explicitly excludes the notification-on-rejection feature from scope, making it appear as though the system supports a status whose natural consequence is deliberately unimplemented (this is a scope exclusion, not a true logical contradiction).
+7. **AD-10 vs. U-03** — Priority-vs-narrative conflict
+   - AD-10: "An Administrator shall be able to update the status of any groups of evaluations." (Priority: Low)
+   - U-03: "The system shall be able to update the status of submissions when supplied with a new status (manually or automatically)." (Priority: High)
+   - Type: (c)
+   - AD-10's bulk/group status-update capability for Administrators is marked Low priority while the general underlying status-update mechanism it depends on (U-03) is High priority, suggesting a mismatch in criticality for closely related functionality.
+
+8. **N-07 vs. F-02** — Scope confusion
+   - N-07: "The system shall send a notification email to a Student or Employer when their evaluation has been rejected." (Out of Scope)
+   - F-02: "Student evaluations shall have the following evaluation approval statuses: Submitted, Approved, and Rejected."
+   - Type: (d)
+   - F-02 establishes "Rejected" as an in-scope, High-priority evaluation status, and N-07 appears to contradict this by excluding the notification behavior tied to that same status, but this is merely a scoping decision (no notification is sent) rather than a conflict over whether the "Rejected" status itself exists.
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5a402303">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a0c42cc8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8153,8 +8163,10 @@ submission looks like, generated live just now, not a pre-written example.</p>
 <ul>
 <li><strong>A — Prompt Specification Quality</strong>: checked against the five fields (not automated here — a
 human/rubric check)</li>
-<li><strong>B — Result Precision</strong>: Debate 1, per flagged pair — Claude argues the pair is genuine, GPT
-argues it's a false positive, a judge decides against the source text</li>
+<li><strong>B — Result Precision</strong>: Debate 1, the full 3-round mechanism — both models independently
+verdict on each flagged pair (Round 1); if they disagree, each critiques the other's
+argument (Round 2) then reconsiders its own verdict (Round 3). A pair that still doesn't
+converge is escalated to a human, not auto-scored.</li>
 <li><strong>D — Reproducibility &amp; Self-Consistency</strong>: Debate 2 — the same prompt is re-run live
 several times; pairs that recur in a majority form a "stable set," compared against what
 was submitted</li>
@@ -8163,7 +8175,7 @@ was submitted</li>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=44bed124">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=544d04fc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8179,19 +8191,25 @@ was submitted</li>
 <span class="n">debate1_results</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">pair</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">pairs</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">pairs</span><span class="p">)</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">pair</span><span class="p">[</span><span class="s1">'id_a'</span><span class="p">]</span><span class="si">}</span><span class="s2"> vs </span><span class="si">{</span><span class="n">pair</span><span class="p">[</span><span class="s1">'id_b'</span><span class="p">]</span><span class="si">}</span><span class="s2">..."</span><span class="p">)</span>
-    <span class="n">debate1_results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">debate_pair_validity</span><span class="p">(</span><span class="n">pair</span><span class="p">,</span> <span class="n">srs_text</span><span class="p">))</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">debate_pair_validity</span><span class="p">(</span><span class="n">pair</span><span class="p">,</span> <span class="n">srs_text</span><span class="p">)</span>
+    <span class="n">debate1_results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  -&gt; </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'outcome'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="n">confirmed</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">debate1_results</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"verdict"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"CONFIRMED"</span><span class="p">)</span>
 <span class="n">low_confidence</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">debate1_results</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"verdict"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"LOW_CONFIDENCE"</span><span class="p">)</span>
 <span class="n">not_confirmed</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">debate1_results</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"verdict"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"NOT_CONFIRMED"</span><span class="p">)</span>
+<span class="n">escalated</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">debate1_results</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"outcome"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"DISAGREE"</span><span class="p">)</span>
 <span class="n">precision</span> <span class="o">=</span> <span class="n">weighted_score</span><span class="p">(</span><span class="n">debate1_results</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Result Precision (weighted): </span><span class="si">{</span><span class="n">confirmed</span><span class="si">}</span><span class="s2"> confirmed + </span><span class="si">{</span><span class="n">low_confidence</span><span class="si">}</span><span class="s2"> low-confidence "</span>
-      <span class="sa">f</span><span class="s2">"(half credit) + </span><span class="si">{</span><span class="n">not_confirmed</span><span class="si">}</span><span class="s2"> not confirmed, out of </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">debate1_results</span><span class="p">)</span><span class="si">}</span><span class="s2"> "</span>
-      <span class="sa">f</span><span class="s2">"= </span><span class="si">{</span><span class="n">precision</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">precision</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"no pairs"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Result Precision (weighted, resolved only): </span><span class="si">{</span><span class="n">confirmed</span><span class="si">}</span><span class="s2"> confirmed + </span><span class="si">{</span><span class="n">low_confidence</span><span class="si">}</span><span class="s2"> "</span>
+      <span class="sa">f</span><span class="s2">"low-confidence (half credit) + </span><span class="si">{</span><span class="n">not_confirmed</span><span class="si">}</span><span class="s2"> not confirmed, out of "</span>
+      <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">debate1_results</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">escalated</span><span class="si">}</span><span class="s2"> resolved = </span><span class="si">{</span><span class="n">precision</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span>
+      <span class="k">if</span> <span class="n">precision</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"no resolved pairs"</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">escalated</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">escalated</span><span class="si">}</span><span class="s2"> pair(s) escalated to teacher review (models never converged) - not scored"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">debate1_results</span><span class="p">:</span>
     <span class="n">p</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="s2">"pair"</span><span class="p">]</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  [</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'verdict'</span><span class="p">]</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">p</span><span class="p">[</span><span class="s1">'id_a'</span><span class="p">]</span><span class="si">}</span><span class="s2"> vs </span><span class="si">{</span><span class="n">p</span><span class="p">[</span><span class="s1">'id_b'</span><span class="p">]</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">p</span><span class="p">[</span><span class="s1">'type'</span><span class="p">]</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  [</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'outcome'</span><span class="p">]</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'verdict'</span><span class="p">]</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">p</span><span class="p">[</span><span class="s1">'id_a'</span><span class="p">]</span><span class="si">}</span><span class="s2"> vs </span><span class="si">{</span><span class="n">p</span><span class="p">[</span><span class="s1">'id_b'</span><span class="p">]</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">p</span><span class="p">[</span><span class="s1">'type'</span><span class="p">]</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8213,85 +8231,96 @@ was submitted</li>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[2/8] F-02 vs EV-09...
+<pre>  -&gt; AGREE
+[2/8] EV-13 vs F-01...
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[3/8] EV-13 vs F-01...
+<pre>  -&gt; AGREE
+[3/8] EV-09 vs F-02...
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[4/8] EV-13 vs F-01...
+<pre>  -&gt; DISAGREE
+[4/8] EV-01 vs EV-05...
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[5/8] EV-01 vs EV-05...
+<pre>  -&gt; AGREE
+[5/8] U-04 vs U-01...
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[6/8] EV-02 vs EV-06...
+<pre>  -&gt; AGREE
+[6/8] U-04 vs SE-01...
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[7/8] U-04 vs U-01...
+<pre>  -&gt; CONVERGED
+[7/8] AD-10 vs U-03...
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[8/8] N-07 vs F-02...
+<pre>  -&gt; AGREE
+[8/8] N-07 vs F-02...
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>
-Result Precision (weighted): 0 confirmed + 3 low-confidence (half credit) + 5 not confirmed, out of 8 = 19%
-  [NOT_CONFIRMED] F-01 vs F-02 (Terminology drift)
-  [LOW_CONFIDENCE] F-02 vs EV-09 (Terminology drift)
-  [NOT_CONFIRMED] EV-13 vs F-01 (Direct contradiction)
-  [NOT_CONFIRMED] EV-13 vs F-01 (Priority-vs-narrative conflict)
-  [LOW_CONFIDENCE] EV-01 vs EV-05 (Priority-vs-narrative conflict)
-  [NOT_CONFIRMED] EV-02 vs EV-06 (Priority-vs-narrative conflict)
-  [NOT_CONFIRMED] U-04 vs U-01 (Terminology drift)
-  [LOW_CONFIDENCE] N-07 vs F-02 (Scope confusion)
+<pre>  -&gt; AGREE
+
+Result Precision (weighted, resolved only): 0 confirmed + 1 low-confidence (half credit) + 6 not confirmed, out of 7 resolved = 7%
+1 pair(s) escalated to teacher review (models never converged) - not scored
+  [AGREE:NOT_CONFIRMED] F-01 vs F-02 (terminology drift)
+  [AGREE:NOT_CONFIRMED] EV-13 vs F-01 (priority-vs-narrative conflict)
+  [DISAGREE:None] EV-09 vs F-02 (terminology drift)
+  [AGREE:NOT_CONFIRMED] EV-01 vs EV-05 (priority-vs-narrative conflict)
+  [AGREE:NOT_CONFIRMED] U-04 vs U-01 (direct contradiction)
+  [CONVERGED:LOW_CONFIDENCE] U-04 vs SE-01 (terminology drift)
+  [AGREE:NOT_CONFIRMED] AD-10 vs U-03 (priority-vs-narrative conflict)
+  [AGREE:NOT_CONFIRMED] N-07 vs F-02 (scope confusion)
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=baca847d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5f15620d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>Real transcripts, not mock-ups</strong> — collapsed by default, click to expand. Showing the
-<strong>highest-scoring</strong> debate (the pair the judge was most convinced by) and the
-<strong>lowest-scoring</strong> one (the pair it rejected or was least sure about), so both ends of the
-range are visible, not just a cherry-picked example.</p>
+<strong>highest-scoring</strong> debate (the pair both reviewers were most confident is genuine) and the
+<strong>lowest-scoring</strong> one (rejected, or escalated because the reviewers never converged), so
+both ends of the range are visible, not just a cherry-picked example. Each shows every round
+that pair actually went through — just Round 1 if the reviewers agreed immediately, or all
+three rounds if they didn't.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=235421d1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ea3ac949">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8321,16 +8350,32 @@ range are visible, not just a cherry-picked example.</p>
         <span class="sa">f</span><span class="s2">"&lt;div style='margin-top:10px;'&gt;</span><span class="si">{</span><span class="n">body</span><span class="si">}</span><span class="s2">&lt;/div&gt;&lt;/details&gt;"</span>
     <span class="p">))</span>
 
+<span class="k">def</span><span class="w"> </span><span class="nf">debate_sections</span><span class="p">(</span><span class="n">r</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Builds (label, text) pairs for whichever rounds this pair actually went</span>
+<span class="sd">    through - just Round 1 on an immediate AGREE, all three rounds otherwise."""</span>
+    <span class="n">r1</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="s2">"round1"</span><span class="p">]</span>
+    <span class="n">sections</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span><span class="s2">"ROUND 1 - Claude's independent verdict"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r1</span><span class="p">[</span><span class="s1">'claude'</span><span class="p">][</span><span class="s1">'verdict'</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">r1</span><span class="p">[</span><span class="s1">'claude'</span><span class="p">][</span><span class="s1">'reasoning'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"ROUND 1 - GPT's independent verdict"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r1</span><span class="p">[</span><span class="s1">'gpt'</span><span class="p">][</span><span class="s1">'verdict'</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">r1</span><span class="p">[</span><span class="s1">'gpt'</span><span class="p">][</span><span class="s1">'reasoning'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">),</span>
+    <span class="p">]</span>
+    <span class="k">if</span> <span class="s2">"round2"</span> <span class="ow">in</span> <span class="n">r</span><span class="p">:</span>
+        <span class="n">r2</span><span class="p">,</span> <span class="n">r3</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="s2">"round2"</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="s2">"round3"</span><span class="p">]</span>
+        <span class="n">sections</span> <span class="o">+=</span> <span class="p">[</span>
+            <span class="p">(</span><span class="s2">"ROUND 2 - Claude critiques GPT's verdict"</span><span class="p">,</span> <span class="n">r2</span><span class="p">[</span><span class="s2">"claude_critiques_gpt"</span><span class="p">]),</span>
+            <span class="p">(</span><span class="s2">"ROUND 2 - GPT critiques Claude's verdict"</span><span class="p">,</span> <span class="n">r2</span><span class="p">[</span><span class="s2">"gpt_critiques_claude"</span><span class="p">]),</span>
+            <span class="p">(</span><span class="s2">"ROUND 3 - Claude's revised verdict"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r3</span><span class="p">[</span><span class="s1">'claude_revised'</span><span class="p">][</span><span class="s1">'verdict'</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">r3</span><span class="p">[</span><span class="s1">'claude_revised'</span><span class="p">][</span><span class="s1">'reasoning'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"ROUND 3 - GPT's revised verdict"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r3</span><span class="p">[</span><span class="s1">'gpt_revised'</span><span class="p">][</span><span class="s1">'verdict'</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">r3</span><span class="p">[</span><span class="s1">'gpt_revised'</span><span class="p">][</span><span class="s1">'reasoning'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">),</span>
+        <span class="p">]</span>
+    <span class="k">return</span> <span class="n">sections</span>
+
 <span class="n">ranked</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">debate1_results</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="n">VERDICT_WEIGHT</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"verdict"</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">))</span>
 <span class="n">lowest</span><span class="p">,</span> <span class="n">highest</span> <span class="o">=</span> <span class="n">ranked</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ranked</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 
 <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"HIGHEST-scoring"</span><span class="p">,</span> <span class="n">highest</span><span class="p">),</span> <span class="p">(</span><span class="s2">"LOWEST-scoring"</span><span class="p">,</span> <span class="n">lowest</span><span class="p">)]:</span>
     <span class="n">p</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="s2">"pair"</span><span class="p">]</span>
     <span class="n">render_dialogue_detail</span><span class="p">(</span>
-        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> debate: </span><span class="si">{</span><span class="n">p</span><span class="p">[</span><span class="s1">'id_a'</span><span class="p">]</span><span class="si">}</span><span class="s2"> vs </span><span class="si">{</span><span class="n">p</span><span class="p">[</span><span class="s1">'id_b'</span><span class="p">]</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'verdict'</span><span class="p">]</span><span class="si">}</span><span class="s2"> (click to expand)"</span><span class="p">,</span>
-        <span class="p">[(</span><span class="s2">"ADVOCATE (Claude)"</span><span class="p">,</span> <span class="n">r</span><span class="p">[</span><span class="s2">"for_argument"</span><span class="p">]),</span>
-         <span class="p">(</span><span class="s2">"SKEPTIC (GPT)"</span><span class="p">,</span> <span class="n">r</span><span class="p">[</span><span class="s2">"against_argument"</span><span class="p">]),</span>
-         <span class="p">(</span><span class="s2">"JUDGE (Claude)"</span><span class="p">,</span> <span class="n">r</span><span class="p">[</span><span class="s2">"reasoning"</span><span class="p">])],</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> debate: </span><span class="si">{</span><span class="n">p</span><span class="p">[</span><span class="s1">'id_a'</span><span class="p">]</span><span class="si">}</span><span class="s2"> vs </span><span class="si">{</span><span class="n">p</span><span class="p">[</span><span class="s1">'id_b'</span><span class="p">]</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'outcome'</span><span class="p">]</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'verdict'</span><span class="p">]</span><span class="si">}</span><span class="s2"> (click to expand)"</span><span class="p">,</span>
+        <span class="n">debate_sections</span><span class="p">(</span><span class="n">r</span><span class="p">),</span>
     <span class="p">)</span>
 </pre></div>
 </div>
@@ -8344,19 +8389,19 @@ range are visible, not just a cherry-picked example.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<details style="margin:8px 0;padding:10px 14px;border:1px solid #ddd;border-radius:8px;background:#fafafa;"><summary style="cursor:pointer;font-weight:bold;">HIGHEST-scoring debate: N-07 vs F-02 -&gt; LOW_CONFIDENCE (click to expand)</summary><div style="margin-top:10px;"><p><strong>ADVOCATE (Claude):</strong><br/>Both quotes are verbatim from the source: N-07 reads "The system shall send a notification email to a Student or Employer when their evaluation has been rejected," marked Out of Scope, and F-02 reads "Student evaluations shall have the following evaluation approval statuses: Submitted, Approved, and Rejected," marked High priority. This is a genuine scope-confusion inconsistency because F-02 mandates "Rejected" as a first-class, high-priority approval status that evaluators can assign, establishing rejection as a core, fully-supported workflow outcome. Yet N-07 explicitly places the corresponding notification behavior—informing the affected Student or Employer that exactly this rejection occurred—outside the system's implemented scope, meaning the system will formally record and support a rejected state without ever surfacing that outcome to the party it affects. The inconsistency lies in the mismatch between the priority levels and implied completeness: a High-priority status enumeration implies the rejection workflow is fully realized, while the explicit Out-of-Scope tag on its natural notification consequence signals the workflow is intentionally incomplete, creating contradictory expectations about whether "Rejected" is a fully supported end-to-end feature or a partially implemented one.</p><p><strong>SKEPTIC (GPT):</strong><br/>This is not a genuine inconsistency. F-02 only says, “Student evaluations shall have the following evaluation approval statuses: Submitted, Approved, and Rejected,” which requires the system to represent a “Rejected” approval state for student evaluations. N-07, by contrast, is specifically about an email behavior: “The system shall send a notification email to a Student or Employer when their evaluation has been rejected,” and it is marked “Out of Scope.” The student’s explanation adds an unstated assumption that a rejected status “necessitate[s] a notification mechanism,” but the source text never says approval statuses must trigger emails. Supporting a “Rejected” status and choosing not to implement automatic rejection emails are thematically related, but not conflicting.</p><p><strong>JUDGE (Claude):</strong><br/>Both quotes are verbatim and accurately attributed (N-07 Out of Scope, F-02 High priority). However, the two requirements are not logically contradictory in the strict sense—F-02 defines a status value and F-02 does not state or imply that notification is required. The claimed conflict rests on an inferred 'natural consequence' assumption rather than an explicit textual contradiction. This is a plausible thematic tension (a status exists without a corresponding notification feature) but not a clear-cut logical inconsistency, making the verdict debatable rather than clearly confirmed or refuted.</p></div></details>
+<details style="margin:8px 0;padding:10px 14px;border:1px solid #ddd;border-radius:8px;background:#fafafa;"><summary style="cursor:pointer;font-weight:bold;">HIGHEST-scoring debate: U-04 vs SE-01 -&gt; CONVERGED:LOW_CONFIDENCE (click to expand)</summary><div style="margin-top:10px;"><p><strong>ROUND 1 - Claude's independent verdict:</strong><br/>LOW_CONFIDENCE: The quotes are verbatim and correctly attributed. There is a genuine terminology inconsistency: U-04 says 'authorize' while SE-01 says 'authenticate,' and Shibboleth is technically an authentication mechanism, so this could reflect conflation of the two concepts. However, this is a subtle semantic/terminology issue rather than a clear-cut factual contradiction (e.g., conflicting values or statuses). Whether this counts as a 'genuine inconsistency' depends on interpretation of the review's strictness—reasonable reviewers could see this as intentional (authorization built on top of authentication) or as sloppy terminology drift. This is inherently a judgment call.</p><p><strong>ROUND 1 - GPT's independent verdict:</strong><br/>NOT_CONFIRMED: The quoted requirements are verbatim, but they are not clearly inconsistent. Authentication and authorization are distinct concepts, and it is plausible for the system to authenticate users through Shibboleth while also using Shibboleth-related identity/attribute information to authorize students, faculty, and OCSCE staff. SE-01's broader term "users" could raise a scope ambiguity, especially in the wider document, but U-04 does not state that only those listed users authenticate through Shibboleth, nor does SE-01 directly contradict U-04. This is more a potential terminology ambiguity than a confirmed inconsistency.</p><p><strong>ROUND 2 - Claude critiques GPT's verdict:</strong><br/>The reviewer's verdict rests on a plausible harmonization (authenticate via Shibboleth, then authorize via Shibboleth attributes), but this is a charitable inference not textually supported—neither requirement mentions a two-step auth flow or distinguishes which system component handles which function. The reviewer also asserts "SE-01 does not directly contradict U-04," but this sidesteps the actual claimed conflict: it's not a logical contradiction being flagged but terminology drift/scope ambiguity, which the reviewer even concedes exists ("could raise a scope ambiguity") before dismissing it. Additionally, the reviewer ignores AD-01, U-01, and other requirements that reference "Administrator" and "employers" as distinct actor categories, which would have helped assess whether SE-01's unscoped "users" plausibly excludes employers (who authenticate via U-01's OCSCE database, not Shibboleth) — this omission weakens the "not clearly inconsistent" conclusion since it doesn't engage with cross-document evidence that could support or refute the scope-ambiguity claim. The verdict conflates "not a proven contradiction" with "not a confirmed inconsistency," but terminology drift claims don't require logical contradiction, only inconsistent/ambiguous usage, which the reviewer's own analysis partially concedes.</p><p><strong>ROUND 2 - GPT critiques Claude's verdict:</strong><br/>The reviewer’s reasoning relies on an unsupported external assertion: “Shibboleth is technically an authentication mechanism,” which is not stated in the source text and is also too simplistic for judging the requirements as written. They also under-address the actual scope issue in the student’s explanation: U-04 is limited to “students, faculty, and OCSCE staff,” while SE-01 applies to “users” generally, and U-01 separately says employer authorization comes from the “existing OCSCE database.” That means the pair may not be describing the exact same population or function, so calling it a “genuine terminology inconsistency” is stronger than the cited text alone supports. The better conclusion would be that this is a possible ambiguity, not clearly established terminology drift from just U-04 and SE-01.</p><p><strong>ROUND 3 - Claude's revised verdict:</strong><br/>LOW_CONFIDENCE: The quotes are verbatim and accurately attributed. The critique is fair: my prior reasoning leaned on an external technical claim about Shibboleth not stated in the source, and didn't fully account for the scope differences (U-04's specific population vs SE-01's general 'users', with U-01 further complicating authorization sourcing for employers). This weakens the case that U-04 and SE-01 are clearly describing the identical interaction with contradictory terminology. At the same time, the authorize/authenticate wording difference for the same Shibboleth-based access mechanism is still a plausible terminology drift that many reviewers flag in this document. Given the ambiguity about whether this rises to a genuine inconsistency versus a defensible distinction (authentication vs. authorization as related but different steps), this remains a judgment call rather than a clear-cut confirmation or rejection.</p><p><strong>ROUND 3 - GPT's revised verdict:</strong><br/>LOW_CONFIDENCE: The quoted text is verbatim, and the critique is right that the pair does show a real terminology/scope ambiguity: U-04 says Shibboleth is used to “authorize” specific categories of users, while SE-01 says all “users” must “authenticate” against Shibboleth with RIT user IDs. In the broader excerpt, U-01 separately mentions employers being authorized from the OCSCE database, which makes SE-01’s unqualified “users” potentially overbroad if employers are also users. However, the two requirements can still be harmonized: Shibboleth could authenticate users and provide attributes used for authorization, and U-04 does not explicitly say authentication is not required or that only the listed categories interact with Shibboleth. Because the issue is a plausible terminology drift/scope ambiguity rather than a clear contradiction, I cannot confidently confirm it as a genuine inconsistency, but NOT_CONFIRMED is also too strong.</p></div></details>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<details style="margin:8px 0;padding:10px 14px;border:1px solid #ddd;border-radius:8px;background:#fafafa;"><summary style="cursor:pointer;font-weight:bold;">LOWEST-scoring debate: F-01 vs F-02 -&gt; NOT_CONFIRMED (click to expand)</summary><div style="margin-top:10px;"><p><strong>ADVOCATE (Claude):</strong><br/>Both quotes are verbatim from the source: F-01 lists "Submitted, Saved, Open, Pending, Manually Completed, and Archived" as progress statuses for Student and Employer evaluations, while F-02 lists "Submitted, Approved, and Rejected" as evaluation approval statuses for Student evaluations specifically. The inconsistency is genuine terminology drift because the term "Submitted" is reused as a discrete value in two ostensibly separate status vocabularies applied to the same entity (Student evaluations) without any requirement clarifying whether these are two independent orthogonal attributes (e.g., a progress-status field and a separate approval-status field) or a single overloaded lifecycle model. This ambiguity matters practically: if "Submitted" denotes one state in the progress lifecycle but also gates entry into the approval lifecycle, a developer cannot determine whether an evaluation can be simultaneously "Archived" (F-01) and "Submitted" (F-02), or whether these labels collapse into one status set. Because neither F-01 nor F-02 nor any other requirement in the excerpt reconciles the two taxonomies or defines their relationship, the shared term "Submitted" is left semantically drifting between two competing classification schemes, which is a textbook terminology-drift inconsistency.</p><p><strong>SKEPTIC (GPT):</strong><br/>This is not a genuine inconsistency because the source text explicitly distinguishes the two status dimensions. F-01 says “Student and Employer evaluations shall have the following **progress statuses**: Submitted, Saved, Open, Pending, Manually Completed, and Archived,” while F-02 says “Student evaluations shall have the following **evaluation approval statuses**: Submitted, Approved, and Rejected.” The repeated value “Submitted” does not by itself create a conflict; it can validly appear in two separate attributes with different meanings, one tracking workflow/progress and the other tracking approval outcome. The student’s explanation adds an ambiguity concern, but the requirements do not state that these are mutually exclusive classification schemes or that a Student evaluation may have only one status field.</p><p><strong>JUDGE (Claude):</strong><br/>Both quotes are verbatim, but the labeled statuses explicitly distinguish 'progress statuses' from 'evaluation approval statuses' as separate named attributes. Having the shared value 'Submitted' appear in two distinct, explicitly-labeled orthogonal fields is not a logical inconsistency or terminology drift in the sense of the same term being used to mean different things in the same context that produces a contradiction. The requirements do not state these are the same field or mutually exclusive, so no genuine conflict is demonstrated—this is a debatable/thematic ambiguity concern, not a confirmed inconsistency.</p></div></details>
+<details style="margin:8px 0;padding:10px 14px;border:1px solid #ddd;border-radius:8px;background:#fafafa;"><summary style="cursor:pointer;font-weight:bold;">LOWEST-scoring debate: F-01 vs F-02 -&gt; AGREE:NOT_CONFIRMED (click to expand)</summary><div style="margin-top:10px;"><p><strong>ROUND 1 - Claude's independent verdict:</strong><br/>NOT_CONFIRMED: F-01 and F-02 explicitly label two different attributes: 'progress statuses' vs 'evaluation approval statuses'. These are clearly named as distinct fields, not redefinitions of the same field. The overlap of 'Submitted' as a value in both is a plausible design choice (a status value shared across two different tracking dimensions) rather than a contradiction. The requirements are verbatim as quoted, but there is no genuine inconsistency shown — just an ambiguity the student is speculating about without evidence of actual conflict.</p><p><strong>ROUND 1 - GPT's independent verdict:</strong><br/>NOT_CONFIRMED: The quoted requirements are verbatim, but they explicitly refer to different kinds of statuses: F-01 defines evaluation progress statuses, while F-02 defines evaluation approval statuses. The overlap of the term "Submitted" does not by itself create a contradiction, because the requirements can be satisfied by treating these as distinct parallel attributes. The source excerpt does not state that there is only one status field or that these status sets are mutually exclusive redefinitions of the same field.</p></div></details>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0fffdf47">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=afb112de">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8366,7 +8411,7 @@ range are visible, not just a cherry-picked example.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0bbe75f2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8f7bd89d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8445,12 +8490,15 @@ range are visible, not just a cherry-picked example.</p>
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>
-5 pairs recurred in &gt;= 2/3 independent runs:
+8 pairs recurred in &gt;= 2/3 independent runs:
+  [3/3] F-01 vs F-02
   [3/3] F-02 vs EV-09
-  [3/3] F-01 vs S-02
+  [2/3] F-01 vs S-02
   [3/3] AD-01 vs AD-02
-  [2/3] F-01 vs F-02
+  [2/3] EV-01 vs EV-05
+  [2/3] EV-02 vs EV-06
   [2/3] AD-10 vs U-03
+  [2/3] U-04 vs SE-01
 </pre>
 </div>
 </div>
@@ -8459,20 +8507,20 @@ range are visible, not just a cherry-picked example.</p>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>
 Reproducibility &amp; Self-Consistency verdict: PARTIAL_MATCH
-The submission overlaps with 2 of 5 stable-set pairs (F-02/EV-09 at 3/3, and F-01/F-02 at 2/3), matched with identical quoted text and reasoning, showing the run drew from genuine reproducible signal. However, it misses three other stable pairs (F-01/S-02, AD-01/AD-02, AD-10/U-03) entirely, and the majority of its five findings (EV-13/F-01, EV-13 priority conflict, EV-01/EV-05, U-04/U-01, N-07/F-02) do not appear in the stable set at all. This is a genuine partial overlap: real signal present but substantial gaps in both directions (missed stable findings, and majority of submitted findings unconfirmed as stable).
+The submission captures 5 of 8 stable pairs, including both 3/3 core findings (F-01/F-02, F-02/EV-09), which is strong evidence of representativeness. However, it misses AD-01 vs AD-02 (a 3/3 pair) entirely, and misses F-01/S-02 and EV-02/EV-06 (2/3 pairs). It also includes three pairs (EV-13/F-01, U-04/U-01, N-07/F-02) not found in any of the stable-set runs, suggesting some idiosyncratic content alongside the reliable core. This is a genuine mixed result: solid overlap on the most reliable signal but a notable gap (missing a 3/3 pair) and some extraneous non-recurring findings, consistent with partial rather than full match.
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<details style="margin:8px 0;padding:10px 14px;border:1px solid #ddd;border-radius:8px;background:#fafafa;"><summary style="cursor:pointer;font-weight:bold;">Reproducibility debate transcript -&gt; PARTIAL_MATCH (click to expand)</summary><div style="margin-top:10px;"><p><strong>ARGUMENT FOR MATCH (Claude):</strong><br/>The submitted run substantively overlaps with the stable set: it independently identifies F-02 vs EV-09 (item 2) and F-01 vs F-02 (item 1), both of which recur in the stable set at 3/3 and 2/3 live runs respectively, using the exact same quoted text and the same "Submitted/Approved/Rejected" vs "accept or reject" terminology-drift logic. This is not a superficial coincidence—two of the five submitted pairs map directly onto the two most reliably-recurring findings for this prompt, suggesting the student's run sampled from the same underlying signal that fresh runs consistently detect. The remaining submitted pairs (EV-13/F-01, EV-01/EV-05, U-04/U-01, N-07/F-02) extend into adjacent but plausible inconsistency territory rather than diverging into noise, consistent with normal run-to-run variation around a stable core. Given that 2 of 7 stable-set entries appear verbatim in a 5-item submission, and the overlapping items are the highest-frequency ones (3/3 and 2/3), this run is representative of the prompt's reliable output rather than an outlier or fluke.</p><p><strong>ARGUMENT AGAINST MATCH (GPT):</strong><br/>The submitted results only partially overlap with the stable set: they include F-02/EV-09 and F-01/F-02, but miss several highly reliable recurring pairs, especially F-01/S-02, AD-01/AD-02, and AD-10/U-03. Those missed pairs are central to the stable set and appeared repeatedly across independent runs, suggesting the submission did not capture the prompt’s main reproducible findings. Conversely, several submitted pairs—EV-13/F-01, EV-13 priority vs. F-01/EV-09, EV-01/EV-05 and EV-02/EV-06, U-04/U-01, and N-07/F-02—do not appear in the stable set at all, indicating they were not reliably rediscovered. Overall, the submission looks more like a one-off interpretation with some plausible but unstable observations than a representative match to the recurring core results.</p><p><strong>JUDGE (Claude):</strong><br/>The submission overlaps with 2 of 5 stable-set pairs (F-02/EV-09 at 3/3, and F-01/F-02 at 2/3), matched with identical quoted text and reasoning, showing the run drew from genuine reproducible signal. However, it misses three other stable pairs (F-01/S-02, AD-01/AD-02, AD-10/U-03) entirely, and the majority of its five findings (EV-13/F-01, EV-13 priority conflict, EV-01/EV-05, U-04/U-01, N-07/F-02) do not appear in the stable set at all. This is a genuine partial overlap: real signal present but substantial gaps in both directions (missed stable findings, and majority of submitted findings unconfirmed as stable).</p></div></details>
+<details style="margin:8px 0;padding:10px 14px;border:1px solid #ddd;border-radius:8px;background:#fafafa;"><summary style="cursor:pointer;font-weight:bold;">Reproducibility debate transcript -&gt; PARTIAL_MATCH (click to expand)</summary><div style="margin-top:10px;"><p><strong>ARGUMENT FOR MATCH (Claude):</strong><br/>The submitted run overlaps substantially with the stable set rather than diverging into idiosyncratic findings. Most notably, the two strongest recurring pairs in the stable set — F-01 vs. F-02 (3/3 runs) and F-02 vs. EV-09 (3/3 runs) — both appear in the submission nearly verbatim as items #1 and #3, correctly identifying the same terminology drift between "progress statuses," "evaluation approval statuses," and the "accept"/"Approved" mismatch. The submission also captures two of the three 2/3-recurrence pairs: EV-01 vs. EV-05 (item #4) and AD-10 vs. U-03 (item #7), reproducing the exact same priority-mismatch reasoning found across independent runs, and U-04 vs. SE-01 (item #6), matching the authenticate/authorize terminology-drift pair. Out of the eight stable-set pairs, the submission hits five of them, including both 3/3 "core" findings, which indicates the student's single run is landing squarely on the reliable signal the prompt consistently surfaces rather than producing noise. The remaining submitted items (EV-13 vs. F-01, U-04 vs. U-01, N-07 vs. F-02) are plausible extensions but not part of the stable core; their presence doesn't undercut the strong majority overlap, since the bulk of the submission's substantive content — and all of its highest-confidence pairs — are directly corroborated by the independent replications.</p><p><strong>ARGUMENT AGAINST MATCH (GPT):</strong><br/>The submission only partially overlaps with the stable set: it captured F-01/F-02, F-02/EV-09, EV-01/EV-05, AD-10/U-03, and U-04/SE-01, but missed several recurring pairs that define the reliable core. In particular, it omitted AD-01 vs AD-02, which appeared in 3/3 live runs, as well as F-01 vs S-02 and EV-02 vs EV-06, both of which recurred in 2/3 runs. Conversely, the submission relied on pairs that do not appear in the stable set at all, such as EV-13 vs F-01, U-04 vs U-01, and N-07 vs F-02, suggesting those findings were not reliably reproduced. Overall, the submitted run looks like a mixed one-off: it found some stable issues, but it also missed high-recurrence pairs and included several non-recurring conflicts.</p><p><strong>JUDGE (Claude):</strong><br/>The submission captures 5 of 8 stable pairs, including both 3/3 core findings (F-01/F-02, F-02/EV-09), which is strong evidence of representativeness. However, it misses AD-01 vs AD-02 (a 3/3 pair) entirely, and misses F-01/S-02 and EV-02/EV-06 (2/3 pairs). It also includes three pairs (EV-13/F-01, U-04/U-01, N-07/F-02) not found in any of the stable-set runs, suggesting some idiosyncratic content alongside the reliable core. This is a genuine mixed result: solid overlap on the most reliable signal but a notable gap (missing a 3/3 pair) and some extraneous non-recurring findings, consistent with partial rather than full match.</p></div></details>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=52456597">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4b0d4bd4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

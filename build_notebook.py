@@ -105,8 +105,10 @@ submission looks like, generated live just now, not a pre-written example.
 Three-part rubric:
 - **A — Prompt Specification Quality**: checked against the five fields (not automated here — a
   human/rubric check)
-- **B — Result Precision**: Debate 1, per flagged pair — Claude argues the pair is genuine, GPT
-  argues it's a false positive, a judge decides against the source text
+- **B — Result Precision**: Debate 1, the full 3-round mechanism — both models independently
+  verdict on each flagged pair (Round 1); if they disagree, each critiques the other's
+  argument (Round 2) then reconsiders its own verdict (Round 3). A pair that still doesn't
+  converge is escalated to a human, not auto-scored.
 - **D — Reproducibility & Self-Consistency**: Debate 2 — the same prompt is re-run live
   several times; pairs that recur in a majority form a "stable set," compared against what
   was submitted
@@ -121,24 +123,32 @@ print(f"{len(pairs)} pairs parsed from the submission\\n")
 debate1_results = []
 for i, pair in enumerate(pairs, 1):
     print(f"[{i}/{len(pairs)}] {pair['id_a']} vs {pair['id_b']}...")
-    debate1_results.append(debate_pair_validity(pair, srs_text))
+    r = debate_pair_validity(pair, srs_text)
+    debate1_results.append(r)
+    print(f"  -> {r['outcome']}")
 
 confirmed = sum(1 for r in debate1_results if r["verdict"] == "CONFIRMED")
 low_confidence = sum(1 for r in debate1_results if r["verdict"] == "LOW_CONFIDENCE")
 not_confirmed = sum(1 for r in debate1_results if r["verdict"] == "NOT_CONFIRMED")
+escalated = sum(1 for r in debate1_results if r["outcome"] == "DISAGREE")
 precision = weighted_score(debate1_results)
 
-print(f"\\nResult Precision (weighted): {confirmed} confirmed + {low_confidence} low-confidence "
-      f"(half credit) + {not_confirmed} not confirmed, out of {len(debate1_results)} "
-      f"= {precision:.0%}" if precision is not None else "no pairs")
+print(f"\\nResult Precision (weighted, resolved only): {confirmed} confirmed + {low_confidence} "
+      f"low-confidence (half credit) + {not_confirmed} not confirmed, out of "
+      f"{len(debate1_results) - escalated} resolved = {precision:.0%}"
+      if precision is not None else "no resolved pairs")
+if escalated:
+    print(f"{escalated} pair(s) escalated to teacher review (models never converged) - not scored")
 for r in debate1_results:
     p = r["pair"]
-    print(f"  [{r['verdict']}] {p['id_a']} vs {p['id_b']} ({p['type']})")""")
+    print(f"  [{r['outcome']}:{r['verdict']}] {p['id_a']} vs {p['id_b']} ({p['type']})")""")
 
 md("""**Real transcripts, not mock-ups** — collapsed by default, click to expand. Showing the
-**highest-scoring** debate (the pair the judge was most convinced by) and the
-**lowest-scoring** one (the pair it rejected or was least sure about), so both ends of the
-range are visible, not just a cherry-picked example.""")
+**highest-scoring** debate (the pair both reviewers were most confident is genuine) and the
+**lowest-scoring** one (rejected, or escalated because the reviewers never converged), so
+both ends of the range are visible, not just a cherry-picked example. Each shows every round
+that pair actually went through — just Round 1 if the reviewers agreed immediately, or all
+three rounds if they didn't.""")
 
 code("""import html as _html
 from IPython.display import display, HTML
@@ -162,16 +172,32 @@ def render_dialogue_detail(summary_label, sections, open_by_default=False):
         f"<div style='margin-top:10px;'>{body}</div></details>"
     ))
 
+def debate_sections(r):
+    \"\"\"Builds (label, text) pairs for whichever rounds this pair actually went
+    through - just Round 1 on an immediate AGREE, all three rounds otherwise.\"\"\"
+    r1 = r["round1"]
+    sections = [
+        ("ROUND 1 - Claude's independent verdict", f"{r1['claude']['verdict']}: {r1['claude']['reasoning']}"),
+        ("ROUND 1 - GPT's independent verdict", f"{r1['gpt']['verdict']}: {r1['gpt']['reasoning']}"),
+    ]
+    if "round2" in r:
+        r2, r3 = r["round2"], r["round3"]
+        sections += [
+            ("ROUND 2 - Claude critiques GPT's verdict", r2["claude_critiques_gpt"]),
+            ("ROUND 2 - GPT critiques Claude's verdict", r2["gpt_critiques_claude"]),
+            ("ROUND 3 - Claude's revised verdict", f"{r3['claude_revised']['verdict']}: {r3['claude_revised']['reasoning']}"),
+            ("ROUND 3 - GPT's revised verdict", f"{r3['gpt_revised']['verdict']}: {r3['gpt_revised']['reasoning']}"),
+        ]
+    return sections
+
 ranked = sorted(debate1_results, key=lambda r: VERDICT_WEIGHT.get(r.get("verdict"), 0.0))
 lowest, highest = ranked[0], ranked[-1]
 
 for label, r in [("HIGHEST-scoring", highest), ("LOWEST-scoring", lowest)]:
     p = r["pair"]
     render_dialogue_detail(
-        f"{label} debate: {p['id_a']} vs {p['id_b']} -> {r['verdict']} (click to expand)",
-        [("ADVOCATE (Claude)", r["for_argument"]),
-         ("SKEPTIC (GPT)", r["against_argument"]),
-         ("JUDGE (Claude)", r["reasoning"])],
+        f"{label} debate: {p['id_a']} vs {p['id_b']} -> {r['outcome']}:{r['verdict']} (click to expand)",
+        debate_sections(r),
     )""")
 
 md("""**Debate 2, live — self-consistency across fresh re-runs of the same prompt:**""")
