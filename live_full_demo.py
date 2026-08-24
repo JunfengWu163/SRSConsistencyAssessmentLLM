@@ -41,16 +41,19 @@ def main():
     print(f"  -> {len(pairs)} pairs flagged [{time.time()-t0:.1f}s]\n", file=sys.stderr)
 
     t0 = time.time()
-    print("Debate 1 (result validity) per pair...", file=sys.stderr)
+    print("Debate 1 (full 3-round result validity) per pair...", file=sys.stderr)
     debate1_results = []
     for i, pair in enumerate(pairs, 1):
         print(f"  pair {i}/{len(pairs)}: {pair.get('id_a')} vs {pair.get('id_b')}", file=sys.stderr)
-        debate1_results.append(debate_pair_validity(pair, srs_text))
+        r = debate_pair_validity(pair, srs_text)
+        debate1_results.append(r)
+        print(f"    -> {r['outcome']}", file=sys.stderr)
     print(f"  [{time.time()-t0:.1f}s]\n", file=sys.stderr)
 
     confirmed = sum(1 for r in debate1_results if r["verdict"] == "CONFIRMED")
     low_confidence = sum(1 for r in debate1_results if r["verdict"] == "LOW_CONFIDENCE")
     not_confirmed = sum(1 for r in debate1_results if r["verdict"] == "NOT_CONFIRMED")
+    escalated = sum(1 for r in debate1_results if r["outcome"] == "DISAGREE")
     precision = weighted_score(debate1_results)
 
     t0 = time.time()
@@ -77,11 +80,15 @@ def main():
     print("=" * 70)
     print(f"TOTAL WALL TIME: {time.time()-t_start:.1f}s")
     print("=" * 70)
-    print(f"\nComponent B - Result Precision (weighted): {confirmed} confirmed + {low_confidence} low-confidence + "
-          f"{not_confirmed} not confirmed, out of {len(debate1_results)} = {precision:.0%}" if precision is not None else "no pairs")
+    resolved = len(debate1_results) - escalated
+    print(f"\nComponent B - Result Precision (weighted, resolved only): {confirmed} confirmed + {low_confidence} "
+          f"low-confidence + {not_confirmed} not confirmed, out of {resolved} resolved = {precision:.0%}"
+          if precision is not None else "no resolved pairs")
+    if escalated:
+        print(f"  {escalated} pair(s) escalated to teacher review (not scored)")
     for r in debate1_results:
         p = r["pair"]
-        print(f"  [{r['verdict']}] {p['id_a']} vs {p['id_b']} ({p['type']})")
+        print(f"  [{r['outcome']}:{r['verdict']}] {p['id_a']} vs {p['id_b']} ({p['type']})")
     print(f"\nComponent D - Reproducibility: {debate2_result.get('verdict')}")
     print(f"  {debate2_result.get('reasoning', '')[:250]}")
 

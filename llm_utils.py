@@ -19,6 +19,48 @@ GPT_MODEL = "gpt-5.5"
 anthropic_client = Anthropic()
 openai_client = OpenAI()
 
+# Lightweight, opt-in usage tracking: doesn't change call_claude/call_gpt's return
+# type (still plain str, every existing call site keeps working), just accumulates
+# token usage on the side so a script can bracket a block of calls with
+# reset_usage_log()/get_usage_summary() to measure real cost of that block.
+_usage_log = []
+
+
+def reset_usage_log():
+    _usage_log.clear()
+
+
+def get_usage_summary() -> dict:
+    def _sum(provider, field):
+        return sum(u[field] for u in _usage_log if u["provider"] == provider)
+
+    return {
+        "n_calls": len(_usage_log),
+        "claude_calls": sum(1 for u in _usage_log if u["provider"] == "claude"),
+        "gpt_calls": sum(1 for u in _usage_log if u["provider"] == "openai"),
+        "claude_input_tokens": _sum("claude", "input_tokens"),
+        "claude_output_tokens": _sum("claude", "output_tokens"),
+        "gpt_input_tokens": _sum("openai", "input_tokens"),
+        "gpt_output_tokens": _sum("openai", "output_tokens"),
+    }
+
+
+# Pricing per 1M tokens, standard (non-intro) rate, as published when this was written.
+CLAUDE_PRICE = {"input": 3.00, "output": 15.00}
+GPT_PRICE = {"input": 5.00, "output": 30.00}
+
+
+def usage_cost(summary: dict) -> dict:
+    claude_cost = (
+        summary["claude_input_tokens"] / 1_000_000 * CLAUDE_PRICE["input"]
+        + summary["claude_output_tokens"] / 1_000_000 * CLAUDE_PRICE["output"]
+    )
+    gpt_cost = (
+        summary["gpt_input_tokens"] / 1_000_000 * GPT_PRICE["input"]
+        + summary["gpt_output_tokens"] / 1_000_000 * GPT_PRICE["output"]
+    )
+    return {"claude_cost": claude_cost, "gpt_cost": gpt_cost, "total_cost": claude_cost + gpt_cost}
+
 
 def call_claude(system: str, user: str, max_tokens: int = 2000) -> str:
     resp = anthropic_client.messages.create(
@@ -28,6 +70,11 @@ def call_claude(system: str, user: str, max_tokens: int = 2000) -> str:
         system=system,
         messages=[{"role": "user", "content": user}],
     )
+    _usage_log.append({
+        "provider": "claude",
+        "input_tokens": resp.usage.input_tokens,
+        "output_tokens": resp.usage.output_tokens,
+    })
     return "\n".join(b.text for b in resp.content if b.type == "text")
 
 
@@ -52,6 +99,11 @@ def call_gpt(system: str, user: str, max_tokens: int = 2000) -> str:
             f"GPT call truncated with empty content (reasoning ate the budget). "
             f"usage={resp.usage}. Increase max_tokens and retry."
         )
+    _usage_log.append({
+        "provider": "openai",
+        "input_tokens": resp.usage.prompt_tokens,
+        "output_tokens": resp.usage.completion_tokens,
+    })
     return choice.message.content or ""
 
 
